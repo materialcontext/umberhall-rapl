@@ -1,0 +1,93 @@
+"""Build the Umberhall Foundry v14 module: one Adventure (scenes, journals, tables, macros) + runtime script.
+Usage: python3 build_module.py  ->  ../dist/umberhall/ and ../dist/umberhall.zip"""
+import json, os, shutil, sys, zipfile
+from pathlib import Path
+import env
+from ids import fid
+import keyparse as K, journals as J, tables as TB, scenes as SC, scenes_layered as SL, links as LK
+import under_layout, tower_layout, vault_layout, unfinished_layout, unfinished_filter
+
+MODULE_ID, VERSION = "umberhall", "0.4.0"
+ROOT = str(env.DIST / "umberhall")
+ASSETS = f"modules/{MODULE_ID}/assets"
+COLOR = "#3e6a33"
+
+def folder(name, kind, sort):
+    return {"_id": fid("folder", kind, name), "name": name, "type": kind, "folder": None, "sorting": "m",
+            "sort": sort, "color": COLOR, "description": "", "flags": {}}
+
+def macro(name, command, img, sort, folder_id):
+    return {"_id": fid("macro", name), "name": name, "type": "script", "img": img, "command": command,
+            "scope": "global", "folder": folder_id, "sort": sort, "ownership": {"default": 0}, "flags": {}}
+
+def handouts(folder_id):
+    jid = fid("journal", "handouts")
+    page = {"_id": fid("page", "camera-obscura"), "name": "The camera obscura's view (T5)", "type": "image",
+            "src": f"{ASSETS}/handouts/camera-obscura.webp", "image": {"caption": "The Umberhall garden, as the camera obscura shows it."},
+            "title": {"show": True, "level": 1}, "sort": 100000, "ownership": {"default": -1}, "flags": {}}
+    return {"_id": jid, "name": "Umberhall: Player Handouts", "pages": [page], "folder": folder_id,
+            "sort": 99 * 100000, "ownership": {"default": 0}, "flags": {}, "categories": []}
+
+def main():
+    env.rmtree(ROOT)
+    for d in ("scripts", "assets/scenes", "assets/handouts", "packs", "src/umberhall"): os.makedirs(f"{ROOT}/{d}", exist_ok=True)
+    text = K.load()
+    F = {k: folder("Umberhall", k, 0) for k in ("Scene", "JournalEntry", "RollTable", "Macro")}
+    journal, idx = J.build(text, F["JournalEntry"]["_id"])
+    journal.append(handouts(F["JournalEntry"]["_id"]))
+    how = J.page_doc("How to use this module", J.to_html(J.link_refs(open(env.VTT / "module_src" / "how_to_use.md", encoding="utf-8").read(), idx)), fid("page", "how-to-use"), 1)
+    journal[0]["pages"].insert(0, how)
+    tables = TB.build(text, F["RollTable"]["_id"])
+    scenes = SC.build(idx, F["Scene"]["_id"], f"{ASSETS}/scenes")
+    SC.render_images(f"{ROOT}/assets/scenes")
+    by_key = {"surface": scenes[0], "quiet": scenes[1]}
+    frames = {"surface": (SC.PPG, 0), "quiet": (SC.PPG, 0)}; lv_ids = {}
+    for L, post in ((under_layout, None), (tower_layout, None), (vault_layout, None), (unfinished_layout, unfinished_filter.treat)):
+        sc, report, ids = SL.build(L, idx, F["Scene"]["_id"], f"{ASSETS}/scenes", f"{ROOT}/assets/scenes", post=post)
+        by_key[L.KEY] = sc; frames[L.KEY] = (L.PPG, L.MARGIN); lv_ids[L.KEY] = ids
+        print("\n".join(report))
+    print("teleport pads:", LK.apply(by_key, frames, lv_ids))
+    scenes = [by_key[k] for k in ("surface", "beneath", "tower", "vault", "unfinished", "quiet")]
+    from PIL import Image
+    Image.open(env.ROOT / "umberhall_surface_player.png").convert("RGB").save(f"{ROOT}/assets/handouts/camera-obscura.webp", "WEBP", quality=85)
+    api = 'game.modules.get("umberhall").api'
+    macros = [macro("Umberhall: Hazard Die", f"{api}.hazardDie();", "icons/svg/d20-highlight.svg", 1, F["Macro"]["_id"]),
+              macro("Umberhall: Walk the Maze", f"{api}.mazeWalk();", "icons/svg/direction.svg", 2, F["Macro"]["_id"]),
+              macro("Umberhall: Next Road Stretch", f"{api}.roadStretch();", "icons/svg/door-exit.svg", 3, F["Macro"]["_id"]),
+              macro("Umberhall: Deeper Unfinished", f"{api}.unfinished();", "icons/svg/mystery-man.svg", 4, F["Macro"]["_id"]),
+              macro("Umberhall: Clocks", f"{api}.clocks();", "icons/svg/clockwork.svg", 5, F["Macro"]["_id"]),
+              macro("Umberhall: Quiet Side Timer", f"{api}.quietTimer();", "icons/svg/eye.svg", 6, F["Macro"]["_id"])]
+    adv_id = fid("adventure", MODULE_ID)
+    desc = ("<p>Umberhall: a hedge maze, a burned manor, a vault, cisterns, and the Pale Road. GLOG 2d6, level 2, Voivodja (A Red and Pleasant Land).</p>"
+            "<p>Import to create the scenes, the GM key as journals (one page per area, linked from the map pins), the roll tables, and four macros "
+            "that run the hazard die, the maze pointcrawl, and improvised Road and Unfinished scenes. Keep the module enabled; the macros use its script.</p>")
+    adventure = {"_id": adv_id, "_key": f"!adventures!{adv_id}", "name": "Umberhall", "img": f"{ASSETS}/scenes/surface-thumb.webp",
+                 "caption": "The Garden, the Vault, and the Pale Road", "description": desc, "sort": 0,
+                 "folders": list(F.values()), "scenes": scenes, "journal": journal, "tables": tables, "macros": macros,
+                 "actors": [], "items": [], "playlists": [], "cards": [], "combats": [], "flags": {},
+                 "_stats": {"coreVersion": "14.365", "systemId": None, "systemVersion": None}}
+    json.dump(adventure, open(f"{ROOT}/src/umberhall/umberhall.json", "w", encoding="utf-8"))
+    for f in os.listdir(env.VTT / "module_src" / "scripts"): shutil.copy(env.VTT / "module_src" / "scripts" / f, f"{ROOT}/scripts/{f}")
+    manifest = {"id": MODULE_ID, "title": "Umberhall", "version": VERSION,
+                "description": "The Umberhall dungeon for GLOG 2d6 in Voivodja: scenes, GM key, roll tables and improvised-area generators.",
+                "authors": [{"name": "Umberhall GM"}], "compatibility": {"minimum": "14", "verified": "14"},
+                "esmodules": ["scripts/umberhall.mjs"],
+                "packs": [{"name": "umberhall", "label": "Umberhall (Adventure)", "path": "packs/umberhall", "type": "Adventure",
+                           "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}}]}
+    json.dump(manifest, open(f"{ROOT}/module.json", "w", encoding="utf-8"), indent=2)
+    env.compile_pack(f"{ROOT}/src/umberhall", f"{ROOT}/packs/umberhall")
+    print("compiled")
+    shutil.rmtree(f"{ROOT}/src")   # source stays in the build tree, not the shipped module
+    zpath = str(env.DIST / "umberhall.zip")
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for base, _, files in os.walk(ROOT):
+            for f in files:
+                p = os.path.join(base, f)
+                # ZIP entries must use forward slashes, or a Windows-built zip won't unpack on Linux
+                z.write(p, os.path.relpath(p, os.path.dirname(ROOT)).replace(os.sep, "/"))
+    counts = dict(scenes=len(scenes), journals=len(journal), pages=sum(len(j["pages"]) for j in journal), tables=len(tables),
+                  macros=len(macros), walls=sum(len(s["walls"]) for s in scenes), notes=sum(len(s["notes"]) for s in scenes))
+    print(counts, "zip", os.path.getsize(zpath) // 1024, "KB")
+
+if __name__ == "__main__":
+    main()

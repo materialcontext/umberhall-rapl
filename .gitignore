@@ -1,0 +1,12 @@
+# build output (CI rebuilds it; releases carry it)
+dist/
+out/
+# local machine bits
+__pycache__/
+*.pyc
+module_build/node_modules/
+build/
+assets_cache/*.tmp
+module_build/package-lock.json
+vtt/deploy.json
+.DS_Store

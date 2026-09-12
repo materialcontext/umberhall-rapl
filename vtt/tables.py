@@ -1,0 +1,71 @@
+"""RollTables built from the dice tables in the key (so the key stays the single source of truth)."""
+import re, markdown
+import keyparse as K
+from ids import fid
+
+def inline(md):
+    html = markdown.markdown(md).strip()
+    return re.sub(r'^<p>(.*)</p>$', r'\1', html, flags=re.S)
+
+def plain(md):
+    return re.sub(r'[*_`]', '', md).strip()
+
+def result(tname, lo, hi, name, desc=""):
+    return {"_id": fid("result", tname, lo, hi), "type": "text", "name": plain(name)[:250],
+            "description": inline(desc) if desc else "", "range": [lo, hi], "weight": hi - lo + 1,
+            "drawn": False, "img": "icons/svg/d20-black.svg", "flags": {}}
+
+def table(name, formula, results, desc=""):
+    return {"_id": fid("table", name), "name": name, "img": "icons/svg/d20-grey.svg", "description": desc,
+            "results": results, "formula": formula, "replacement": True, "displayRoll": True,
+            "ownership": {"default": 0}, "flags": {}}
+
+def from_md(name, formula, head, rows, name_col=1, desc_cols=(), desc_labels=()):
+    res = []
+    for r in rows:
+        rng = K.die_range(r[0])
+        if not rng: continue
+        desc = " ".join(f"<strong>{lab}:</strong> {inline(r[c])}" if lab else inline(r[c]) for c, lab in zip(desc_cols, desc_labels) if c < len(r) and r[c])
+        res.append(result(name, rng[0], rng[1], r[name_col], "") | ({"description": desc} if desc else {}))
+    return table(name, formula, res)
+
+def inline_list(name, formula, text):
+    """'1 a thing; 2 another; ...' -> table."""
+    items = re.findall(r'(?:^|[;:(]\s*)(\d)\s+(.+?)(?=;\s*\d\s|\)?\.?$|\)$)', text.strip())
+    def tidy(t):
+        t = t.strip().rstrip('.;')
+        while t.count(')') > t.count('(') and t.endswith(')'): t = t[:-1]
+        if t.count('(') > t.count(')'): t += ')'
+        return t
+    return table(name, formula, [result(name, int(n), int(n), tidy(t)) for n, t in items])
+
+def build(text, folder_id):
+    S = {n: b for n, _, b in K.sections(text)}
+    out = []
+    t3 = K.md_tables(S[3]); t7 = K.md_tables(S[7]); t17 = K.md_tables(S[17]); t20 = K.md_tables(S[20])
+    out.append(from_md("Umberhall: Hazard Die", "1d6", *t3[0], name_col=1))
+    layer_names = ["Encounters: Maze", "Encounters: Manor & Undercroft", "Encounters: Root Cisterns", "Encounters: Pale Road"]
+    formulas = ["1d10", "1d8", "1d6", "1d12"]
+    for nm, f, (h, rows) in zip(layer_names, formulas, t7):
+        out.append(from_md("Umberhall: " + nm, f, h, rows, 1, (2,), ("Sign",)))
+    # the night result for the maze (1d10+1 = 11)
+    out[1]["results"].append(result("Umberhall: Encounters: Maze", 11, 11, "The Mourning Shears (night only)", "It is always the Shears at 11."))
+    for nm, lab in (("Encounters: Unfinished", "The Unfinished (d6).**"), ("Encounters: Quiet Side", "The Quiet Side (d6).**")):
+        seg = S[7].split(lab, 1)[1].split("\n\n", 1)[0]
+        if nm.endswith("Quiet Side"): seg = seg.split(". ", 2)[-1]   # drop the two lead-in sentences
+        out.append(inline_list("Umberhall: " + nm, "1d6", seg))
+    out.append(from_md("Umberhall: Depthcrawl Location", "1d12", *t17[0], name_col=1))
+    out.append(from_md("Umberhall: Depthcrawl Detail", "1d8", *t17[1], name_col=1))
+    out.append(from_md("Umberhall: Depthcrawl Interruption", "1d6", *t17[2], name_col=1))
+    out.append(from_md("Umberhall: Rumours", "1d12", *t20[0], 1, (2,), ("True?",)))
+    # inline lists living inside room text
+    cat = re.search(r'carrying something \(d6: (.+?)\)', S[7]).group(1)
+    out.append(table("Umberhall: The Cat's Offering", "1d6", [result("cat", i + 1, i + 1, x) for i, x in enumerate(cat.split('; '))]))
+    fig = re.search(r'Roll d6 for a figure: (.+?)\. \*\*Figure 6', S[8]).group(1)
+    out.append(inline_list("Umberhall: Allée of Strangers Figure", "1d6", fig.replace('; ', '; ')))
+    hoard = re.search(r'Roll d8 or choose: (.+?)\. \*\*What they fear', S[13], re.S).group(1)
+    out.append(inline_list("Umberhall: The Children's Hoard", "1d8", hoard))
+    sk = re.search(r'Roll d6 for which part becomes charcoal lines: (.+?)\. The part', S[6]).group(1)
+    out.append(inline_list("Umberhall: Sketched Part", "1d6", sk.replace(', ', '; ')))
+    for t in out: t["folder"] = folder_id
+    return out
