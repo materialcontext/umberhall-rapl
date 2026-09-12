@@ -1,5 +1,5 @@
 """The Unfinished: rooms Umber never finished. Built in Dungeon Alchemist, then per-room charcoal treatment."""
-from layout_common import rect_cells, grid_walls
+from layout_common import rect_cells, grid_walls, outset_doors
 KEY, NAME, NAV, PPG, MARGIN, DARK = "unfinished", "Umberhall: The Unfinished", 5, 70, 3, False
 FW, FH = 58, 42
 LEVELS = {"unfinished": ("The Unfinished", 0, 20, 0)}
@@ -29,3 +29,8 @@ def links():
     return LINKS
 
 LIGHTS = []
+
+
+def doors(level, cells):
+    """Doors for a level, moved out to match the walls."""
+    return outset_doors(DOORS.get(level, []), cells)

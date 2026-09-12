@@ -1,4 +1,4 @@
 {
-  "repo": "materialcontet/umberhall-rapl",
+  "repo": "materialcontext/umberhall-rapl",
   "note": "owner/name of the GitHub repository. release.py uses this to build the manifest and download URLs."
 }

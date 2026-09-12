@@ -7,7 +7,7 @@ A hundred-area dungeon for **GLOG 2d6** in Voivodja (*A Red and Pleasant Land*),
 In Foundry: **Add-on Modules → Install Module**, and paste this manifest URL:
 
 ```
-https://github.com/materialcontext/umberhall-rapl/releases/latest/download/module.json
+https://github.com/CHANGE-ME/umberhall/releases/latest/download/module.json
 ```
 
 Then enable **Umberhall** in your world and import the **Umberhall (Adventure)** compendium. Foundry will offer updates whenever a new release is tagged.

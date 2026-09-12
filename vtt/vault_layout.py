@@ -1,5 +1,5 @@
 """The vault sub-level (Mole): the Stair of Sittings, the vault door, and the round vault."""
-from layout_common import rect_cells, octagon_cells, grid_walls, minus_segment
+from layout_common import rect_cells, octagon_cells, grid_walls, minus_segment, outset_doors
 KEY, NAME, NAV, PPG, MARGIN, DARK = "vault", "Umberhall: The Vault", 4, 70, 3, True
 FW, FH = 16, 64
 LEVELS = {"vault": ("The Vault (Mole)", -55, -40, 0)}
@@ -24,3 +24,8 @@ def links():
     return LINKS
 
 LIGHTS = []
+
+
+def doors(level, cells):
+    """Doors for a level, moved out to match the walls."""
+    return outset_doors(DOORS.get(level, []), cells)

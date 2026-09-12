@@ -31,7 +31,8 @@ def level_assets(L, level, cells, report, post=None):
     multi = _multifloor(L, level, cells, canon, chunks[0], report) if len(chunks) == 1 else None
     present = [chunks[0]] if multi else [c for c in chunks if os.path.isdir(os.path.join(DA_DIR, c[0]))]
     base = BP.render_level(L, level, cells, L.PPG)
-    doors = [(a, b, d, ds, None) for a, b, d, ds, _ in L.DOORS.get(level, [])]
+    raw_doors = L.doors(level, cells) if hasattr(L, "doors") else L.DOORS.get(level, [])
+    doors = [(a, b, d, ds, None) for a, b, d, ds, _ in raw_doors]
     if not present:
         report.append(f"{L.KEY}/{level}: placeholder art, canonical walls ({len(canon)}); Dungeon Alchemist maps pending: {', '.join(c[0] for c in chunks)}")
         img = post(level, base, placeholder=True) if post else base
@@ -93,7 +94,7 @@ def build(L, idx, folder, asset_dir, out_dir, post=None, extra_regions=None):
     W, H = (L.FW + 2 * M) * PPG, (L.FH + 2 * M) * PPG
     first = min(L.LEVELS, key=lambda k: -L.LEVELS[k][3]) if key == "beneath" else min(L.LEVELS, key=lambda k: L.LEVELS[k][3])
     scene = {"_id": fid("scene", key), "name": L.NAME, "navName": L.NAME.replace("Umberhall: ", ""), "navigation": True, "navOrder": L.NAV,
-             "folder": folder, "sort": L.NAV * 100000, "active": False, "width": W, "height": H, "padding": 0.1,
+             "folder": folder, "sort": L.NAV * 100000, "active": False, "width": W, "height": H, "padding": 0,
              "backgroundColor": "#000000", "background": {"color": "#000000"}, "levels": levels, "initialLevel": lv_ids[first],
              "grid": {"type": 1, "size": PPG, "distance": 5, "units": "ft", "style": "solidLines", "thickness": 1, "color": "#000000", "alpha": 0.15},
              "tokenVision": True, "fog": {"mode": 1, "colors": {"explored": None, "unexplored": None}},

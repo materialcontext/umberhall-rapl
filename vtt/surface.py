@@ -4,7 +4,7 @@ import io, re, sys, math
 import env
 sys.path.insert(0, str(env.ROOT))
 import render_surface as R
-from geom import merge_edges, rect_walls, circle_walls, dashed_line, portal, translate
+from geom import merge_edges, rect_walls, circle_walls, dashed_line, portal, translate, OUTSET
 import uvtt
 
 MARGIN = 3                      # squares of field around the outer hedge
@@ -20,7 +20,9 @@ def tile_class(tx, ty):
 
 GATE = (45, 52)                 # x-span of the Lodge Gate in the outer hedge (tiles)
 
-def hedge_walls():
+def hedge_walls(outset=OUTSET):
+    """Walls along every gravel-to-hedge edge, pushed `outset` into the hedge so its clipped face
+    stays lit. A 1-tile hedge gets two walls 0.64 tiles apart, which never cross."""
     edges = []
     for ty in range(-1, TH + 1):
         for tx in range(-1, TW + 1):
@@ -29,39 +31,42 @@ def hedge_walls():
                 b = tile_class(tx + dx, ty + dy)
                 pair = {a, b}
                 if pair in ({'OPEN', 'HEDGE'}, {'OPEN', 'OUT'}):
-                    if dx: edges.append(('v', tx + 1, ty))
+                    # normal points from the open tile into the hedge
+                    n = +1 if a == 'OPEN' else -1
+                    if dx: edges.append(('v', tx + 1, ty, n))
                     else:
                         if ty + 1 == TH and GATE[0] <= tx < GATE[1]: continue   # the gate itself
-                        edges.append(('h', ty + 1, tx))
-    return merge_edges(edges)
+                        edges.append(('h', ty + 1, tx, n))
+    return merge_edges(edges, outset)
 
 def tile_of_px(px, py):
     return (px - R.OX) / T, (py - R.OY) / T
 
-def structure_walls():
+def structure_walls(outset=OUTSET):
     walls, doors = [], []
+    O = outset
     # manor ruin outline: tiles 30..71 x 0..17, with the three burned doorways
-    walls += rect_walls(30, 0, 71, 17, gaps=[('S', 48, 51), ('W', 7, 10), ('E', 5, 8)])
+    walls += rect_walls(30, 0, 71, 17, gaps=[('S', 48, 51), ('W', 7, 10), ('E', 5, 8)], outset=O)
     # internal walls, broken the way the render draws them (dash 44/14/70/12/200 px over 170 px)
     pat = [(4.4, 1.4), (7.0, 1.2), (20.0, 0)]
     for x in (40, 60):
         walls += dashed_line((x, 0), (x, 17), pat)
     # chimney stack (solid)
-    walls += rect_walls(64, 6, 67.4, 9.4)
+    walls += rect_walls(64, 6, 67.4, 9.4, outset=O)
     # tower: round, door facing east onto the apron
-    segs, d = circle_walls(7.0, 7.0, 4.4, n=24, door_angle=0.0)
+    segs, d = circle_walls(7.0, 7.0, 4.4, n=24, door_angle=0.0, outset=O)
     walls += segs; doors.append(portal(*d))
     # Lodge Gate (double gate, closed)
     doors.append(portal((GATE[0], TH), ((GATE[0] + GATE[1]) / 2, TH)))
     doors.append(portal(((GATE[0] + GATE[1]) / 2, TH), (GATE[1], TH)))
     # gatekeeper's lodge (roofless; open doorway east)
-    walls += rect_walls(41.6, 67.8, 44.6, 70.4, gaps=[('E', 68.6, 69.6)])
+    walls += rect_walls(41.6, 67.8, 44.6, 70.4, gaps=[('E', 68.6, 69.6)], outset=O)
     # Vermeil's shed, door south
-    walls += rect_walls(64.4, 64.0, 68.8, 67.0, gaps=[('S', 66.1, 67.1)])
-    doors.append(portal((66.1, 67.0), (67.1, 67.0)))
+    walls += rect_walls(64.4, 64.0, 68.8, 67.0, gaps=[('S', 66.1, 67.1)], outset=O)
+    doors.append(portal((66.1, 67.0 + O), (67.1, 67.0 + O)))
     # ice house mound, door south
     cx, cy = tile_of_px(*R.ctr('M15'))
-    segs, d = circle_walls(cx, cy, 2.6, n=16, door_angle=math.pi / 2)
+    segs, d = circle_walls(cx, cy, 2.6, n=16, door_angle=math.pi / 2, outset=O)
     walls += segs; doors.append(portal(*d))
     return walls, doors
 

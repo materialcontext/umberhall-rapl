@@ -49,7 +49,7 @@ def build_sheet(L, level, cells, chunk, titles, px=20):
         if gy % 5 == 0: d.text((8, a[1] - 8), str(gy), fill=(60, 60, 60), font=f)
     for (a, b) in L.walls(level, cells):
         d.line([P(*a), P(*b)], fill=(30, 30, 30), width=3)
-    for (a, b, *_rest) in L.DOORS.get(level, []):
+    for (a, b, *_rest) in (L.doors(level, cells) if hasattr(L, "doors") else L.DOORS.get(level, [])):
         d.line([P(*a), P(*b)], fill=(0, 110, 255), width=6)
     for lx, ly, lvs in L.links():
         if level in lvs and x0 <= lx <= x1 and y0 <= ly <= y1:

@@ -1,7 +1,8 @@
 """The underground as three stacked v14 levels on one shared 5-ft frame.
 Frame: 116 x 88 squares (the 58 x 44 ten-foot sheet doubled) plus MARGIN on every side.
 Surface alignment: underground 5-ft coordinate u sits beneath surface tile u+1 (surface scene coord = under scene coord + 1)."""
-from geom import merge_edges
+from geom import merge_edges, OUTSET
+from layout_common import outset_doors
 from under_data import ROOMS, CORR
 
 MARGIN = 3
@@ -78,19 +79,20 @@ def open_cells():
         lv[level] |= _cells_corridor(pts)
     return lv
 
-def walls(cells):
-    """Edges between open and rock cells; map-edge edges of the road stay open (exits to the depthcrawl)."""
+def walls(cells, outset=OUTSET):
+    """Edges between open and rock cells, pushed `outset` squares into the rock so the painted wall
+    stays visible. Map-edge edges of the road stay open (exits to the depthcrawl)."""
     edges = []
     for (x, y) in cells:
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (x + dx, y + dy)
             if n in cells: continue
             if not (0 <= n[0] < FW and 0 <= n[1] < FH): continue          # leave frame edge open
-            if dx == 1: edges.append(('v', x + 1, y))
-            elif dx == -1: edges.append(('v', x, y))
-            elif dy == 1: edges.append(('h', y + 1, x))
-            else: edges.append(('h', y, x))
-    return merge_edges(edges)
+            if dx == 1: edges.append(('v', x + 1, y, +1))
+            elif dx == -1: edges.append(('v', x, y, -1))
+            elif dy == 1: edges.append(('h', y + 1, x, +1))
+            else: edges.append(('h', y, x, -1))
+    return merge_edges(edges, outset)
 
 DOORS = {  # level: [((x0,y0),(x1,y1), door, ds, label)] in 5-ft squares
     "undercroft": [((58, 8), (60, 8), 2, 0, "U2 rack (secret)"), ((12, 6), (12, 8), 1, 2, "T6 iron door (locked)")],
@@ -166,3 +168,8 @@ LIGHTS = [
     ("undercroft", 83, 44, 30, 10, "#bfe3ff", 0.35, "fog", False, "U5 painted winter sky"),
     ("cisterns", 60, 37, 15, 5, "#d8f0c8", 0.4, "ghost", False, "R11 pale fungus"),
 ]
+
+
+def doors(level, cells):
+    """Doors for a level, moved out to match the walls."""
+    return outset_doors(DOORS.get(level, []), cells)

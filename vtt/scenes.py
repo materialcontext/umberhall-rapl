@@ -24,7 +24,8 @@ def scene_doc(key, name, img, w_sq, h_sq, walls, doors, notes, *, daylight, fold
     return {
         "_id": fid("scene", key), "name": name, "navName": name, "navigation": True, "navOrder": nav_order,
         "folder": folder, "sort": nav_order * 100000, "active": False,
-        "width": w_sq * PPG, "height": h_sq * PPG, "padding": 0.1, "backgroundColor": "#1b1b1b",
+        # padding must be 0: placeable coordinates are canvas coordinates, so padding would shift every wall
+        "width": w_sq * PPG, "height": h_sq * PPG, "padding": 0, "backgroundColor": "#1b1b1b",
         "background": {"src": img},
         "levels": [{"_id": lvl, "name": level_name, "sort": 0,
                     "background": {"src": img, "tint": "#ffffff", "alphaThreshold": 0},

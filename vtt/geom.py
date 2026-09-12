@@ -3,26 +3,39 @@ All coordinates are in grid squares (5 ft) unless stated otherwise."""
 import math
 from collections import defaultdict
 
-def merge_edges(edges):
-    """edges: iterable of unit edges ('h', y, x) spanning x..x+1 at y, or ('v', x, y) spanning y..y+1 at x.
-    Returns merged segments [((x0,y0),(x1,y1)), ...] joining collinear neighbours."""
+# How far walls sit *outside* the floor they enclose, in grid squares. Foundry hides everything
+# beyond a wall, so a wall exactly on the floor edge leaves the painted wall itself unlit. Pushing it
+# out by a fraction of a square lets a few pixels of wall show, and overlapping corners stop light leaking.
+OUTSET = 0.18
+
+def merge_edges(edges, outset=0.0):
+    """edges: unit edges as ('h', y, x) spanning x..x+1 at y, or ('v', x, y) spanning y..y+1 at x.
+    An edge may carry a 4th item: the outward normal (-1 or +1) pointing away from the open floor.
+    Returns merged segments [((x0,y0),(x1,y1)), ...]; with `outset` they are pushed out along that
+    normal and extended at both ends so corners overlap."""
     rows = defaultdict(list)
     for e in edges:
-        rows[(e[0], e[1])].append(e[2])
+        normal = e[3] if len(e) > 3 else 0
+        rows[(e[0], e[1], normal)].append(e[2])
     segs = []
-    for (kind, fixed), vals in rows.items():
+    for (kind, fixed, normal), vals in rows.items():
         vals.sort()
         start = prev = vals[0]
         for v in vals[1:] + [None]:
             if v is not None and v == prev + 1:
                 prev = v; continue
-            if kind == 'h': segs.append(((start, fixed), (prev + 1, fixed)))
-            else:           segs.append(((fixed, start), (fixed, prev + 1)))
+            a, b = start, prev + 1
+            f = fixed + normal * outset
+            if outset and normal: a, b = a - outset, b + outset
+            segs.append(((a, f), (b, f)) if kind == 'h' else ((f, a), (f, b)))
             if v is not None: start = prev = v
     return segs
 
-def rect_walls(x0, y0, x1, y1, gaps=()):
-    """Closed rectangle as segments; gaps = [(side, a, b)] where side in 'NSEW' and a..b is the open span."""
+def rect_walls(x0, y0, x1, y1, gaps=(), outset=0.0):
+    """Closed rectangle as segments; gaps = [(side, a, b)] where side in 'NSEW' and a..b is the open span.
+    `outset` grows the rectangle outward so the painted wall stays visible inside the room."""
+    if outset:
+        x0, y0, x1, y1 = x0 - outset, y0 - outset, x1 + outset, y1 + outset
     sides = {'N': ((x0, y0), (x1, y0)), 'S': ((x0, y1), (x1, y1)),
              'W': ((x0, y0), (x0, y1)), 'E': ((x1, y0), (x1, y1))}
     out = []
@@ -37,7 +50,8 @@ def rect_walls(x0, y0, x1, y1, gaps=()):
             cur = max(cur, b)
     return out
 
-def circle_walls(cx, cy, r, n=24, door_angle=None):
+def circle_walls(cx, cy, r, n=24, door_angle=None, outset=0.0):
+    r = r + outset
     """Polygonal circle; if door_angle (radians) is given, the segment centred on it is returned separately."""
     off = math.pi / n  # centre a segment on angle 0
     pts = [(cx + r * math.cos(-off + 2 * math.pi * k / n), cy + r * math.sin(-off + 2 * math.pi * k / n)) for k in range(n)]

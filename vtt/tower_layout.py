@@ -1,5 +1,5 @@
 """The north-light tower: five stacked levels (Toad, Pig, Wolf with the gallery bridge, Stag, Crow). T6 lives underground."""
-from layout_common import rect_cells, octagon_cells, grid_walls, minus_segment
+from layout_common import rect_cells, octagon_cells, grid_walls, minus_segment, outset_doors
 KEY, NAME, NAV, PPG, MARGIN, DARK = "tower", "Umberhall: The North-Light Tower", 3, 70, 3, False
 FW, FH = 22, 16
 BOX = (2, 3, 10, 10, 3)                   # octagon x, y, w, h, corner cut
@@ -36,3 +36,8 @@ def links():
     return LINKS
 
 LIGHTS = []
+
+
+def doors(level, cells):
+    """Doors for a level, moved out to match the walls."""
+    return outset_doors(DOORS.get(level, []), cells)
