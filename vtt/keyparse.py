@@ -14,11 +14,11 @@ def sections(text):
         out.append((int(parts[i]), parts[i + 1].strip(), parts[i + 2].strip().rstrip('-').strip()))
     return out
 
-AREA = re.compile(r'^### ((?:[MTURPXZQ])\d{1,2})\. (.+?)\n(.*?)(?=^### |\Z)', re.M | re.S)
+AREA = re.compile(r'^### ((?:[MTURPXZQO])\d{1,2})\. (.+?)\n(.*?)(?=^### |\Z)', re.M | re.S)
 
 def split_section(body):
     """Return (intro_markdown, [(id, title, markdown)]) for a key section."""
-    m = re.search(r'^### [MTURPXZQ]\d', body, re.M)
+    m = re.search(r'^### [MTURPXZQO]\d', body, re.M)
     intro = body[:m.start()].strip() if m else body.strip()
     areas = [(a, t.strip(), b.strip().rstrip('-').strip()) for a, t, b in AREA.findall(body)]
     return intro, areas

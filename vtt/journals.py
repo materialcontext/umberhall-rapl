@@ -10,9 +10,10 @@ LAYERS = {  # key section -> (journal name, sort)
     12: ("Umberhall 5: Mouse-size (Z1-Z3)", 5), 13: ("Umberhall 6: Root Cisterns (R1-R11)", 6),
     14: ("Umberhall 7: Pale Road (P1-P19)", 7), 15: ("Umberhall 8: The Unfinished (X1-X7)", 8),
     16: ("Umberhall 9: The Quiet Side (Q1-Q6)", 9),
+    17: ("Umberhall 10: Oswin's Venue (O1-O8)", 10),
 }
 RUNNING = "Umberhall 0: Running the Dungeon"
-ID_RE = re.compile(r'(?<![A-Za-z0-9\[.{])([MTURPXZQ]\d{1,2})(?![0-9A-Za-z])')
+ID_RE = re.compile(r'(?<![A-Za-z0-9\[.{])([MTURPXZQO]\d{1,2})(?![0-9A-Za-z])')
 SEC_RE = re.compile(r'§(\d{1,2})')
 
 def plan(text):

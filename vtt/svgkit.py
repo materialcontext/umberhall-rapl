@@ -180,3 +180,64 @@ def coffin(d, x, y, w, h, fill="#50412e"):
 def pillar(d, cx, cy, r=0.45):
     shadowed(d, lambda sh: d.circle(cx, cy, r, "#000" if sh else "#8e8674", None if sh else "#5a5346", 0.06), off=0.12)
     d.circle(cx, cy, r * 0.55, "#9c9482", op=.7)
+
+# ---------------------------------------------------------------- real geometry (Shapely)
+"""Drawing primitives can only approximate shapes like "a one-square border inside this octagon" or
+"hatch this room but not the pillars". Shapely does them exactly, which matters for the round and
+octagonal rooms where a bounding box is simply the wrong shape."""
+
+def _shp():
+    from shapely.geometry import Polygon, MultiPolygon, box, LineString  # noqa: F401
+    from shapely.ops import unary_union
+    import shapely
+    return shapely
+
+def cells_polygon(cells, buffer=0.0):
+    """Union of unit squares for a cell set -> a Shapely geometry in grid squares."""
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+    geom = unary_union([box(x, y, x + 1, y + 1) for x, y in cells])
+    return geom.buffer(buffer, join_style=2) if buffer else geom
+
+def to_path(geom, u=1.0, dx=0.0, dy=0.0, precision=1):
+    """Shapely polygon(s) -> an SVG path 'd' string, holes included."""
+    from shapely.geometry import Polygon, MultiPolygon, GeometryCollection
+    polys = []
+    if isinstance(geom, Polygon): polys = [geom]
+    elif isinstance(geom, (MultiPolygon, GeometryCollection)): polys = [g for g in geom.geoms if isinstance(g, Polygon)]
+    out = []
+    for p in polys:
+        for ring in [p.exterior, *p.interiors]:
+            pts = [(round((x + dx) * u, precision), round((y + dy) * u, precision)) for x, y in ring.coords]
+            if len(pts) < 3: continue
+            out.append("M" + " L".join(f"{x},{y}" for x, y in pts) + " Z")
+    return " ".join(out)
+
+def inset_ring(geom, width):
+    """The band `width` squares inside a shape's edge: floorboard borders, rugs, wall shadow."""
+    inner = geom.buffer(-abs(width), join_style=2)
+    return geom.difference(inner) if not inner.is_empty else geom
+
+def hatch(geom, spacing=0.35, angle=45, inset=0.0):
+    """Parallel lines clipped to a shape: the vector way to shade. Returns [((x0,y0),(x1,y1)), ...]."""
+    import math
+    from shapely.geometry import LineString, MultiLineString
+    from shapely.affinity import rotate
+    g = geom.buffer(-abs(inset), join_style=2) if inset else geom
+    if g.is_empty: return []
+    r = rotate(g, -angle, origin="centroid")
+    x0, y0, x1, y1 = r.bounds
+    lines = [LineString([(x0 - 1, y), (x1 + 1, y)]) for y in _frange(y0, y1, spacing)]
+    clipped = MultiLineString(lines).intersection(r)
+    back = rotate(clipped, angle, origin=g.centroid)
+    segs = []
+    geoms = getattr(back, "geoms", [back])
+    for ls in geoms:
+        if ls.is_empty or ls.geom_type != "LineString": continue
+        cs = list(ls.coords)
+        for a, b in zip(cs, cs[1:]): segs.append((a, b))
+    return segs
+
+def _frange(a, b, step):
+    n = int((b - a) / step) + 1
+    return [a + i * step for i in range(n)]

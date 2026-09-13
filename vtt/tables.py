@@ -42,7 +42,7 @@ def inline_list(name, formula, text):
 def build(text, folder_id):
     S = {n: b for n, _, b in K.sections(text)}
     out = []
-    t3 = K.md_tables(S[3]); t7 = K.md_tables(S[7]); t17 = K.md_tables(S[17]); t20 = K.md_tables(S[20])
+    t3 = K.md_tables(S[3]); t7 = K.md_tables(S[7]); t18 = K.md_tables(S[18]); t21 = K.md_tables(S[21])
     out.append(from_md("Umberhall: Hazard Die", "1d6", *t3[0], name_col=1))
     layer_names = ["Encounters: Maze", "Encounters: Manor & Undercroft", "Encounters: Root Cisterns", "Encounters: Pale Road"]
     formulas = ["1d10", "1d8", "1d6", "1d12"]
@@ -54,10 +54,17 @@ def build(text, folder_id):
         seg = S[7].split(lab, 1)[1].split("\n\n", 1)[0]
         if nm.endswith("Quiet Side"): seg = seg.split(". ", 2)[-1]   # drop the two lead-in sentences
         out.append(inline_list("Umberhall: " + nm, "1d6", seg))
-    out.append(from_md("Umberhall: Depthcrawl Location", "1d12", *t17[0], name_col=1))
-    out.append(from_md("Umberhall: Depthcrawl Detail", "1d8", *t17[1], name_col=1))
-    out.append(from_md("Umberhall: Depthcrawl Interruption", "1d6", *t17[2], name_col=1))
-    out.append(from_md("Umberhall: Rumours", "1d12", *t20[0], 1, (2,), ("True?",)))
+    out.append(from_md("Umberhall: Depthcrawl Location", "1d12", *t18[0], name_col=1))
+    out.append(from_md("Umberhall: Depthcrawl Detail", "1d8", *t18[1], name_col=1))
+    out.append(from_md("Umberhall: Depthcrawl Interruption", "1d6", *t18[2], name_col=1))
+    t17 = K.md_tables(S[17])
+    if len(t17) >= 2:
+        out.append(from_md("Umberhall: The Script", "1d8", *t17[0], name_col=1))
+        out.append(from_md("Umberhall: The Exits You Didn't Choose", "1d11", *t17[1], name_col=1))
+    seg = S[7].split("**Oswin's Venue (d6).**", 1)
+    if len(seg) > 1:
+        out.append(inline_list("Umberhall: Encounters: Oswin's Venue", "1d6", seg[1].split("\n\n", 1)[0].split(". ", 1)[-1]))
+    out.append(from_md("Umberhall: Rumours", "1d12", *t21[0], 1, (2,), ("True?",)))
     # inline lists living inside room text
     cat = re.search(r'carrying something \(d6: (.+?)\)', S[7]).group(1)
     out.append(table("Umberhall: The Cat's Offering", "1d6", [result("cat", i + 1, i + 1, x) for i, x in enumerate(cat.split('; '))]))

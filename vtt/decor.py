@@ -345,4 +345,148 @@ def X6(d, x, y, w, h, s):                      # The Studio That Was: still in c
     d.rect(x + w - 2.4, y + h - 2.2, 1.5, 1.7, "#5f8a55", "#31492c", 0.07, rx=0.15)
     d.circle(x + 1.1, y + 0.9, 0.35, "#e8e3d2", "#8a8172", 0.04)                    # the clock
 
-DECOR = {k: v for k, v in list(globals().items()) if len(k) in (2, 3) and k[0] in "URPTX" and callable(v)}
+# ---- Oswin's Venue ---------------------------------------------------------
+def O1(d, x, y, w, h, s):                      # The Portico: canvas flats, the TOMORROW board
+    for i in range(4):
+        d.rect(x + 1.0 + i * (w - 2) / 4, y + 0.5, 0.55, h - 1.0, "#d8cdb4", "#8a7f66", 0.05)   # columns
+    d.rect(x + w / 2 - 0.9, y + h - 2.2, 1.8, 1.2, "#e8e2d2", "#6b5a3a", 0.06)                  # the easel board
+    d.line(x + w / 2 - 0.6, y + h - 1.0, x + w / 2 + 0.6, y + h - 0.2, "#6b5a3a", 0.05)
+    for cx in (x + 1.6, x + w - 1.6): d.circle(cx, y + h - 1.2, 0.3, "#4a3f36", "#241c16", 0.04)  # footmen
+
+def O2(d, x, y, w, h, s):                      # The Hall: a table for forty
+    cx = x + w / 2
+    table(d, cx - 1.6, y + 1.2, 3.2, h - 2.6, "#5c4028", "#2f2015")
+    r = _r(s)
+    for i in range(14):
+        py = y + 1.7 + i * (h - 3.6) / 13
+        for sgn in (-1, 1):
+            d.rect(cx + sgn * 2.2 - 0.3, py - 0.3, 0.6, 0.6, "#6b4a2a", "#38240f", 0.03, rx=0.08)
+            d.circle(cx + sgn * 1.0, py, 0.2, "#efe8d8", "#b9b2a2", 0.02)
+    d.rect(cx - 6.5, y + h - 3.2, 2.6, 2.4, "#4a3a2a", "#241a10", 0.06)                          # the witness box
+    for i in range(3): d.line(cx - 6.2 + i * 0.8, y + h - 3.2, cx - 6.2 + i * 0.8, y + h - 0.8, "#241a10", 0.04)
+
+def O3(d, x, y, w, h, s):                      # The High Table: the throne and the empty chair
+    carpet(d, x + 1, y + 1, w - 2, h - 2, "#5e2630", "#c8a24a")
+    cx = x + w / 2
+    table(d, cx - 4.0, y + 2.2, 8.0, 1.5, "#6b4a2a", "#38240f")
+    d.rect(cx - 0.75, y + 0.6, 1.5, 1.7, "#7a2b3a", "#c8a24a", 0.07, rx=0.2)                     # throne
+    d.rect(cx + 2.6, y + 0.9, 1.1, 1.2, "#b9ae94", "#6b5a3a", 0.06, rx=0.1)                      # the chair never sat in
+    d.rect(cx + 2.85, y + 2.45, 0.6, 0.35, "#f4f0e2", "#a89e8b", 0.02)                           # the blank place card
+
+def O4(d, x, y, w, h, s):                      # Green Room: mirrors, costumes, the masks
+    for i in range(3):
+        d.rect(x + 0.6 + i * 1.5, y + 0.5, 1.1, 1.5, "#cfe3ef", "#8aa6b6", 0.06)                 # looking glasses
+    rack(d, x + w - 2.4, y + 1.0, 1.6, h - 2.2, 4, "#5c4430")
+    r = _r(s)
+    for i in range(4):
+        d.circle(x + 1.2 + i * 1.3, y + h - 1.3, 0.32,
+                 "#efe8d8" if i == 3 else "#b9ae94", "#6b5a3a", 0.04)                            # masks; the clean one last
+
+def O5(d, x, y, w, h, s):                      # Casting Office: the desk, the ledger, the Script
+    table(d, x + 1.0, y + 1.2, w - 3.4, 1.8, "#4a3626", "#241a10")
+    d.rect(x + 1.6, y + 1.6, 1.2, 1.0, "#efe8d8", "#a89e8b", 0.03)                               # the ledger
+    d.poly([(x + w - 2.6, y + h - 2.6), (x + w - 1.0, y + h - 2.6), (x + w - 1.3, y + h - 1.2), (x + w - 2.3, y + h - 1.2)],
+           "#6b4a2a", "#2f2015", 0.05)                                                            # the lectern
+    d.rect(x + w - 2.4, y + h - 2.9, 1.4, 0.9, "#f4f0e2", "#8a6a2a", 0.05)                        # the Script
+
+def O6(d, x, y, w, h, s):                      # Property Store: flats, stacked doors, the Lodger's furniture
+    for i in range(5): d.line(x + 0.7 + i * 0.35, y + 0.6, x + 0.7 + i * 0.35, y + h - 0.6, "#7a6244", 0.12)
+    for i in range(4): d.rect(x + 3.0 + i * 0.42, y + 1.0, 0.34, 2.6, "#5c4430", "#2f2015", 0.03)
+    d.rect(x + w - 3.4, y + h - 3.0, 1.5, 1.4, "#6a4f3a", "#31241a", 0.05, rx=0.15)               # the good chair
+    d.circle(x + w - 1.5, y + h - 2.2, 0.35, "#c9c2b2", "#7a7466", 0.04)                          # the kettle
+    d.circle(x + w - 1.6, y + h - 1.0, 0.22, "#8aa0b0", "#4a5a66", 0.03)                          # the cat's dish
+
+def O7(d, x, y, w, h, s):                      # Eleven warm doors
+    for i in range(11):
+        dx = x + 0.6 + i * (w - 1.2) / 11
+        d.rect(dx, y + h / 2 - 1.1, (w - 1.2) / 11 - 0.12, 2.2, "#6d4a2a", "#2f2015", 0.05, rx=0.05)
+        d.circle(dx + 0.16, y + h / 2, 0.07, "#d8b45a")
+
+def O8(d, x, y, w, h, s):                      # Trap Room: winches, sandbags, the lift
+    for i in range(3):
+        d.circle(x + 0.9, y + 1.2 + i * 1.6, 0.42, "#4a4a52", "#22222a", 0.05)                    # winches
+        d.ellipse(x + w - 1.2, y + 1.4 + i * 1.7, 0.42, 0.6, "#7a6a4a", "#3a3220", 0.04)          # sandbags
+    d.rect(x + w / 2 - 1.0, y + h - 2.4, 2.0, 1.8, "#5a5346", "#2a251c", 0.06)                    # the lift
+    d.rect(x + 0.5, y + h - 1.2, 1.6, 0.8, "#3a352c", "#6c6455", 0.04)                            # the foreman's board
+
+DECOR = {k: v for k, v in list(globals().items()) if len(k) in (2, 3) and k[0] in "URPTXO" and callable(v)}
+
+# ---- Oswin's Venue ---------------------------------------------------------
+def O1(d, x, y, w, h, s):                      # The Portico: painted canvas flats, a board on an easel
+    for i in range(5):
+        cx = x + 1.1 + i * (w - 2.2) / 4
+        d.rect(cx - 0.35, y + 0.4, 0.7, h - 0.8, "#d9cdb0", "#8a7d5e", 0.05)      # columns, painted
+        d.line(cx, y + 0.5, cx, y + h - 0.5, "#b6a983", 0.05, op=.8)
+    d.rect(x + w / 2 - 0.7, y + h - 1.5, 1.4, 1.0, "#2f2a22", "#b8862b", 0.06)    # the board on its easel
+    d.path(f"M{(x+w/2-0.5)*d.u} {(y+h-0.5)*d.u} l{0.5*d.u} {-0.5*d.u} l{0.5*d.u} {0.5*d.u}", stroke="#6b4a2a", sw=0.06)
+
+def O2(d, x, y, w, h, s):                      # The Hall: a table for forty, a throne, a witness box
+    cx = x + w / 2
+    table(d, cx - 1.4, y + 1.2, 2.8, h - 3.6, "#6a4a2c", "#3a2818")
+    r = _r(s)
+    for i in range(14):                         # covers laid down both sides
+        ty = y + 1.8 + i * (h - 4.8) / 13
+        for sgn in (-1, 1):
+            d.rect(cx + sgn * 1.9 - 0.3, ty - 0.3, 0.6, 0.6, "#5c4430", "#31241a", 0.03, rx=0.08)
+            d.circle(cx + sgn * 1.05, ty, 0.19, "#f2efe6", "#b9b2a2", 0.02)
+            d.circle(cx + sgn * 1.05, ty, 0.07, "#8a2f2f", op=.75)
+    for i in range(6):                          # candelabra down the centre
+        d.circle(cx, y + 2.4 + i * (h - 5.6) / 5, 0.22, "#e8c96a", "#8a6a2a", 0.04)
+    d.rect(x + 0.6, y + h - 2.4, 1.6, 1.8, "#4a3a2a", "#241a10", 0.05)            # the witness box
+    for i in range(4): d.line(x + 0.8 + i * 0.4, y + h - 2.3, x + 0.8 + i * 0.4, y + h - 0.8, "#6b543a", 0.04)
+
+def O3(d, x, y, w, h, s):                      # The High Table: the dais and the throne
+    d.rect(x + 0.5, y + 0.5, w - 1, h - 1, "#5a2b33", "#c8a24a", 0.07, op=.9)     # the dais carpet
+    cx = x + w / 2
+    table(d, cx - 3.2, y + h - 2.4, 6.4, 1.3, "#6a4a2c", "#3a2818")
+    shadowed(d, lambda sh: d.rect(cx - 0.75, y + 1.0, 1.5, 1.9, "#000" if sh else "#7a2f3a",
+                                  None if sh else "#c8a24a", 0.07, rx=0.12))       # the throne
+    d.rect(cx - 0.5, y + 1.25, 1.0, 1.1, "#8f3b46", op=.9)
+    for i in range(7): d.circle(cx - 2.8 + i * 0.95, y + h - 1.75, 0.2, "#f2efe6", "#b9b2a2", 0.02)
+
+def O4(d, x, y, w, h, s):                      # The Green Room: mirrors, a costume rail
+    carpet(d, x + 0.7, y + 0.7, w - 1.4, h - 1.4, "#2f4a3a", "#c8a24a")
+    for i in range(3):                          # dressing mirrors with their lamps
+        mx = x + 1.4 + i * (w - 2.8) / 2
+        d.rect(mx - 0.55, y + 0.5, 1.1, 0.35, "#cfe3ef", "#8aa6b6", 0.05)
+        for k in range(3): d.circle(mx - 0.4 + k * 0.4, y + 0.35, 0.09, "#f4e3a1")
+    d.line(x + 0.9, y + h - 1.6, x + w - 0.9, y + h - 1.6, "#6b6558", 0.07)        # the costume rail
+    r = _r(s)
+    for i in range(9):
+        hx = x + 1.1 + i * (w - 2.2) / 8
+        d.rect(hx - 0.16, y + h - 1.55, 0.32, 0.9, r.choice(["#6a2f3a", "#2f4a6a", "#4a5f2f", "#6a5320", "#5a3550"]), op=.95)
+
+def O5(d, x, y, w, h, s):                      # The Casting Office: files of people who don't know
+    table(d, x + w / 2 - 1.3, y + h / 2 - 0.8, 2.6, 1.6, "#5c4430", "#31241a")
+    d.rect(x + w / 2 - 0.9, y + h / 2 - 0.5, 1.8, 1.0, "#efe8d6", "#a89e8b", 0.03)
+    for i in range(3):
+        rack(d, x + 0.7, y + 0.6 + i * 0.9, w - 1.4, 0.7, 1, "#6b543a")
+        for k in range(11):
+            d.rect(x + 0.9 + k * (w - 1.8) / 11, y + 0.68 + i * 0.9, 0.16, 0.55, "#e2dcc8", "#a89e8b", 0.02)
+
+def O6(d, x, y, w, h, s):                      # The Property Store: flats, and doors not yet hung
+    r = _r(s)
+    for i in range(6):                          # scenery flats stacked against the wall
+        d.rect(x + 0.6 + i * 0.42, y + 0.6, 0.3, h - 1.2, "#b9a884", "#6f6247", 0.03, op=.95)
+    for i in range(5):                          # the stack of doors that lead nowhere
+        dx_, dy_ = x + w - 3.6 + r.uniform(-0.1, 0.1), y + 1.4 + i * 1.3
+        d.rect(dx_, dy_, 2.6, 1.0, "#6b4a2a", "#3a2818", 0.05, rx=0.04)
+        d.circle(dx_ + 2.3, dy_ + 0.5, 0.08, "#d8b45a")
+    crate(d, x + 0.8, y + h - 1.6, 1.0); crate(d, x + 2.1, y + h - 1.5, 0.9)
+
+def O7(d, x, y, w, h, s):                      # The Exits You Didn't Choose
+    for i in range(7):                          # doors down both walls, none of them where you left them
+        dy_ = y + 0.6 + i * (h - 1.2) / 7
+        for sx, sgn in ((x + 0.12, 1), (x + w - 0.52, 1)):
+            d.rect(sx, dy_, 0.4, (h - 1.2) / 7 - 0.25, "#6b4a2a", "#3a2818", 0.05)
+    d.line(x + w / 2, y + 0.4, x + w / 2, y + h - 0.4, "#8a7d5e", 0.05, op=.5, dash="6 5")
+
+def O8(d, x, y, w, h, s):                      # The Trap Room, under the stage
+    for i in range(3):                          # counterweights and their ropes
+        cx = x + 0.9 + i * (w - 1.8) / 2
+        d.rect(cx - 0.22, y + 0.6, 0.44, 1.5, "#4a4a52", "#23232a", 0.04)
+        d.line(cx, y + 2.1, cx, y + h - 0.6, "#8a7d5e", 0.04, op=.8)
+    d.rect(x + 0.5, y + h - 1.6, w - 1, 0.9, "#3a3026", "#1f1912", 0.05)           # the trap itself
+    scatter(d, x, y, w, h, 14, "#6b6558", 0.04, 0.1, s, op=.6)
+
+DECOR.update({k: v for k, v in list(globals().items()) if len(k) == 2 and k[0] == "O" and callable(v)})

@@ -1,5 +1,81 @@
 # Changelog
 
+## 1.4.0
+- **Forty actors and seventy-two items.** Every creature and named person the party can meet is now a
+  glog2d6 NPC with attributes on the system's own 2-12 curve, its modifiers calculated the way the system
+  calculates them, hit points, and its abilities as feature items: the Mourning Shears' blindness to
+  anyone posed and still, the Raths feeding on failure, the tove's surprise strike and its cheese, the
+  Pudding splitting on anything that is not porcelain, the Pale House's vampire frailties, the Rabbit's
+  notebook, the Sleeper's teapots.
+- Book creatures are cut to roughly half their printed hit dice, with the printed values quoted in each
+  description so you can scale back up.
+- Everything the party can carry out is an Item, from the chapel plate and the silver palette knife to
+  Private Crane's paybook, the children's hoard, Oswin's Script and the napkin from the Hatter's tea.
+
+## 1.3.0
+- **Lord Oswin and his venue are in.** He was only a topiary before: a man mid-bow in Vermeil's
+  forty-seventh hedge, with a foreclusion hanging over him and nothing behind it. He now has his eight-area
+  venue south of the Crossroads (O1-O8), reached by the Road's south spur, with the hall laid for a dinner
+  that is also a coronation that is also a trial.
+- The deadlock is keyed: Oswin needs Veridical as a performer who does not know she is performing, and the
+  Bird will not carry an invitation that lies, so the party is the only way through it.
+- The Script is in the Property Store, and reading it costs an INT save (target 10) or you are in the
+  production. The Siren's always-tomorrow box turns out to be his, and he has never heard it.
+
+## 1.2.0
+- **Real materials.** Floors, walls and living rock are now filter-generated surfaces rather than drawn
+  shapes: Perlin noise (feTurbulence) lit by feDiffuseLighting for stone, plaster and packed earth;
+  anisotropic noise for wood and cloth fibre; added feSpecularLighting for water, ice and varnish.
+- **The rasteriser changed to resvg.** CairoSVG implements only feOffset, feBlend and feFlood, so every
+  texture filter, and the wall drop-shadow blur we already had, was being silently dropped. The build
+  prefers resvg, falls back to CairoSVG, and falls back again to plain drawn patterns if neither can run
+  filters, so it still works anywhere.
+- **Textures are baked into seamless tiles** rather than run live: a full-canvas filter chain took 4.5
+  minutes per level, tiling a baked 512-pixel tile takes about 80 seconds. The tiles are folded at the
+  edges so they join invisibly, which stitchTiles alone does not achieve once lighting is involved.
+- **Room shapes are real geometry now (Shapely).** Floor materials clip to the actual union of a room's
+  squares, so the octagonal tower rooms and the round vault no longer show their bounding-box corners.
+- **Fixed non-reproducible art.** Texture seeds came from Python's `hash()`, which is salted per process,
+  so every build produced different noise and never hit the render cache. Seeds are CRC32 now: the same
+  map renders identically every time, and a rebuild takes two minutes instead of twenty.
+
+## 1.4.0
+- **Forty actors and seventy-two items.** Every creature and named person the party can meet is now a
+  glog2d6 NPC with attributes on the system's own 2-12 curve, its modifiers calculated the way the system
+  calculates them, hit points, and its abilities as feature items: the Mourning Shears' blindness to
+  anyone posed and still, the Raths feeding on failure, the tove's surprise strike and its cheese, the
+  Pudding splitting on anything that is not porcelain, the Pale House's vampire frailties, the Rabbit's
+  notebook, the Sleeper's teapots.
+- Book creatures are cut to roughly half their printed hit dice, with the printed values quoted in each
+  description so you can scale back up.
+- Everything the party can carry out is an Item, from the chapel plate and the silver palette knife to
+  Private Crane's paybook, the children's hoard, Oswin's Script and the napkin from the Hatter's tea.
+
+## 1.3.0
+- **Lord Oswin and his venue are in.** He was only a topiary before: a man mid-bow in Vermeil's
+  forty-seventh hedge, with a foreclusion hanging over him and nothing behind it. He now has his eight-area
+  venue south of the Crossroads (O1-O8), reached by the Road's south spur, with the hall laid for a dinner
+  that is also a coronation that is also a trial.
+- The deadlock is keyed: Oswin needs Veridical as a performer who does not know she is performing, and the
+  Bird will not carry an invitation that lies, so the party is the only way through it.
+- The Script is in the Property Store, and reading it costs an INT save (target 10) or you are in the
+  production. The Siren's always-tomorrow box turns out to be his, and he has never heard it.
+
+## 1.2.0
+- **Filter-based texture.** Materials are now generated with feTurbulence driving feDiffuseLighting and
+  feSpecularLighting, rather than drawn as tiled shapes: gritty stone, plaster, clodded earth, rippled
+  water, ice with a sheen, and anisotropic wood grain that runs along the plank. A paper-grain and
+  damp-staining grade goes over the whole map.
+- **resvg replaces CairoSVG as the preferred rasteriser.** CairoSVG supports only feOffset, feBlend and
+  feFlood, so every filter above was silently dropped by it, including the blur on the wall shadows.
+  Builds without a filter-capable rasteriser fall back to the old flat patterns and say so.
+- **Textures are baked once into seamless tiles, then repeated.** A live full-canvas filter chain took
+  272 seconds for one level; baking takes about a second per material and the level renders in 83.
+  Tiles are folded with a cross-fade so they join invisibly, which stitchTiles alone does not achieve
+  once the lighting primitives are in the chain.
+- **Room shapes are real geometry now (Shapely).** Floor materials clip to the union of a room's floor
+  cells, so the octagonal tower rooms and the round vault no longer show their bounding boxes.
+
 ## 1.1.0
 - **All the default maps are painted now, to the standard of the surface map.** The underground, tower,
   vault and Unfinished were flat placeholder blocks; they are drawn as SVG with flagstone, brick, board

@@ -202,7 +202,7 @@ The warning is visible: slime spirals around the pilaster, and the flags at its 
 | **The Collector** | on the Road, three days behind Mote; chalk tallies at P14 | Hunting Mote. Once per session she can confirm whether anyone is on the forfeit register. She and Madder serve the same Queen, dislike each other professionally, and will each pay to know what the other is doing. |
 | **Mote** | random Road encounter; recently slept at P14 | Wants to know why they are forfeit. Reading Departures on the painted chair (U14) returns: *one person left, afraid, eight months ago, and the chair moved a finger's width toward the door.* |
 | **Mirch** | beyond the Forest Turn (P11); the Road ends in his castle's cellar | Forwards the dead household's mail. He has eleven years of unopened letters to Aurelian Umber from one client, which is where you can name Perdita's dead client. |
-| **Oswin** (not uploaded) | depicted at M8 | A foreclusion hangs over him (M8). |
+| **Oswin** | his venue (O1–O8), south of the Crossroads; depicted at M8 | A tall person of theatrical bearing who has been planning the same event for eleven years and has had the design finished for eight. The delay is a casting problem: one supporting role must be played by someone who does not know they are performing, and he cannot source genuine ignorance of the frame. Charming the way venues are charming: accommodating, designed for you specifically, full of exits you didn't choose. He owns the Siren's always-tomorrow box and was surprised to learn it, which he should not have been. |
 
 ### Book characters present (use their full entries)
 
@@ -341,6 +341,8 @@ Each table gives what the party meets and the sign that comes first (for a hazar
 
 **The Quiet Side (d6).** Nothing here makes a sound, and nothing is hostile unless it has come from the War Side. 1 an Ordinary reading under a tree, who looks up as if interrupted; 2 a Footman as a naked animal (by day) or as a man in an unconvincing human mask (by night); 3 hedgehogs that have no War-Side twins; 4 the reversed Lodger's cat; 5 a Red Pawn's voice from beyond a glass, calling a name; 6 the Quiet Twin of someone the party knows, embarrassed to be seen out of a mirror's view.
 
+**Oswin's Venue (d6).** The building is accommodating, which is the problem. 1 a guest who greets a PC by a role they have not agreed to play; 2 two Footmen carrying furniture that is unmistakably the Lodger's; 3 Oswin himself, delighted, wanting an opinion on the third act; 4 a door in a wall that was not a door an hour ago; 5 a rehearsal of a scene the party has not yet lived through; 6 the Bird, arriving to refuse a commission in person.
+
 ---
 
 ## 8. The key: surface
@@ -419,7 +421,7 @@ The heart of the maze. A great sundial stands on a round flagged platform, with 
 *A nook: a dead end 50 ft off the M8 to M17 walk.* A croquet wicket of red-lacquered iron, stamped with the Heart Queen's crest, driven into the gravel where no one would ever play. Northern croquet has no out-of-bounds (RPL p.18), and wickets go astray. 2d6 hedgehogs sit around it in a ring, looking on with disdain. A ball must pass through it before the Queen's game can end. The game has been going on for eleven days. **Whoever holds the wicket holds the game.** Madder wants it for the Queen; the croquet party (§3) comes for it on day 5. A party that sends a ball through it, or refuses to let anyone else, has leverage over the whole House of Hearts. Moving it is an offence under the ever-changing rules, and taking it is a worse one.
 
 ### M22. The Stone Face
-*A nook: a dead end 50 ft off the M5 to M6 walk.* One of Vermeil's record-hedges, an old woman walking with a stick, but her face is **stone**: grey, cold, a woman's head with the neck cleanly severed, around which the topiary has grown. Vermeil found it in the compost the year after the fire, and grew the old woman around it because the face deserved a body. **It is the head of one of the Decapitated monarchs** (RPL p.43), whose headless bodies wait in Castle Cachtice. Aside from sex, the heads can't be told apart, because the Heart Queen destroyed every portrait. Every portrait except one: see the vault (U14). Carrying the head is weight enough (three slots) and consequence enough (§18).
+*A nook: a dead end 50 ft off the M5 to M6 walk.* One of Vermeil's record-hedges, an old woman walking with a stick, but her face is **stone**: grey, cold, a woman's head with the neck cleanly severed, around which the topiary has grown. Vermeil found it in the compost the year after the fire, and grew the old woman around it because the face deserved a body. **It is the head of one of the Decapitated monarchs** (RPL p.43), whose headless bodies wait in Castle Cachtice. Aside from sex, the heads can't be told apart, because the Heart Queen destroyed every portrait. Every portrait except one: see the vault (U14). Carrying the head is weight enough (three slots) and consequence enough (§19).
 
 ### M23. The Boar Hollow
 *A nook: a dead end 60 ft off the M13 to M18 walk.* A hollow under the hedge roots where an old Rath sow lies in state. She is a **Crashing Boar**: she cannot hear a conversation without interrupting it with a long personal anecdote, and much prefers talking to any other activity, including fighting (RPL p.61). She was a Red King war-pig and knows how the Red Pawns train Raths. She knows where the Red King's mirror is (P19), and that it "calls folk over from the other side for supper." Getting a straight answer from her takes three anecdotes.
@@ -449,7 +451,7 @@ Ground floor, round, with a door onto the maze court (walks to M6 and M7). An ol
 Shelves of jars and bladders. **Danger first:** some pigments are poison. Orpiment (the yellow jar with a skull scratched on it) forces a CON save (target 10) if its dust is breathed during a fight or a fumble, or 1d6 and −1 CON until rest; lead white is the same, only slower. **Treasure:** a cake of real-lapis ultramarine (150 gp to any painter or alchemist), vermilion cakes (60 gp; Vermeil's namesake, and he will ask for one), and a book of gold leaf (80 gp). Jackdaws in the arrow slit steal anything shiny left out; their nest holds 2d6 gp in gilt flakes. **One jar holds a very tired dormouse.** This is the Sleeper (RPL p.79), the Pale King's spy, who can step from any jar or teapot in Voivodja to any other. It has been listening to the tower for weeks. Talked to kindly, it will trade one secret for a thimble of tea. Anyone who eats it sleeps for three days.
 
 ### T3. The North-Light Studio (Wolf)
-A tall room under a slanted skylight, full of easels. Unfinished portraits of people who are clearly not quite human: a Pale lord with no reflection in the painted mirror behind him, a lady whose shadow is painted in a different season. **One canvas is a Study** that watches the room and will step out if anyone turns their back on it (as §6, a single Study). **Umber's sketchbook** is on the sill: studies for *Portrait of B. L., seated*, a young sitter drawn over and over, face never finished, and the green chair from U8. The last page has a list of seven household names in a column, with a step beside each, **in no particular order** (so the party learns the steps here but not the order). **The brush** is in a jar: see *Treasure at a glance*, §19. A door on the east side opens onto the gallery bridge (T4).
+A tall room under a slanted skylight, full of easels. Unfinished portraits of people who are clearly not quite human: a Pale lord with no reflection in the painted mirror behind him, a lady whose shadow is painted in a different season. **One canvas is a Study** that watches the room and will step out if anyone turns their back on it (as §6, a single Study). **Umber's sketchbook** is on the sill: studies for *Portrait of B. L., seated*, a young sitter drawn over and over, face never finished, and the green chair from U8. The last page has a list of seven household names in a column, with a step beside each, **in no particular order** (so the party learns the steps here but not the order). **The brush** is in a jar: see *Treasure at a glance*, §20. A door on the east side opens onto the gallery bridge (T4).
 
 ### T4. The Gallery Bridge (Wolf)
 A stone gallery that once linked the tower to the manor's upper floor, now broken off forty feet out, with a 40 ft gap to the top of the chimney stack (M12). **Crossing:** a rope thrown and caught on the stack's iron cap (DEX save, target 10), then hand-over-hand. Wind gusts on a hazard-die 3 force a STR save (target 10) or the climber hangs by one hand for a round. A fall is 60 ft into the hedges: 3d6, halved by the hedge. This is the unusual way into the Undercroft: stack, then flue, then oven.
@@ -541,7 +543,7 @@ A round, dry room holding the paintings Umber could not sell because they were s
 - ***Still Life with a Pear That Will Not Spoil.*** The pear is real and you can take it out. Eaten, it restores all HP and removes one condition, including a Sketched mark. Afterwards the painting shows a core.
 - ***Portrait of Lord Ashgrave.*** A Pale lord, and in the painted mirror behind him his reflection, alive and whispering. Ashgrave will pay 1,000 gp to have it back, or send Pale Knights for it.
 - ***Landscape with an Open Gate.*** Step through the gate into a meadow at evening: a safe place to rest for one night with no hazard die. It is heavy (six slots), and anyone who sleeps there three nights running stays.
-- ***Portrait of a Queen, three-quarter view.*** A woman in a crown of spades, seated, holding a hand of cards face-down. **She is the Queen of Spades, before her decapitation,** and this is the last portrait of any of the six Decapitated monarchs (RPL p.43). The Heart Queen had all the others destroyed. With this painting, the stone head at M22 can be identified. Restored to her body, she would command every Spade in Voivodja, starting with the ones digging toward this room. See §18 before letting anyone carry it out.
+- ***Portrait of a Queen, three-quarter view.*** A woman in a crown of spades, seated, holding a hand of cards face-down. **She is the Queen of Spades, before her decapitation,** and this is the last portrait of any of the six Decapitated monarchs (RPL p.43). The Heart Queen had all the others destroyed. With this painting, the stone head at M22 can be identified. Restored to her body, she would command every Spade in Voivodja, starting with the ones digging toward this room. See §19 before letting anyone carry it out.
 - **Seven household miniatures** in a velvet case, 20 gp each. To Vermeil they are worth anything he owns.
 - **The Ledger of Sittings.** What each sitting took. Ashgrave: *his reflection.* Pale ladies: *a shadow; a season; the scent of her own blood.* Optionally, *Lady V.: the permanence of her written word, at her request.* The Queen of Spades: *her face, which she asked me to keep safe.* The last entry: *B. L.: full sitting. Commissioned and paid in advance. Finished under the fire. Not for delivery.*
 
@@ -610,10 +612,10 @@ A tunnel two carts wide, with iron rails for coffin-carts, and a blood-lamp ever
 The foot of the guest ramp from U7: an iron gate bearing the Umber crest, a carriage-turn, and a bell-pull. The bell still works. A Pale Pawn comes from P7 in 1d6 turns expecting a guest, and a PC with the manners to act like one is shown the Road's courtesies. If the party told Vetch they'd come this way, he waits here instead of at the Lodge Gate, and this is where Perdita will ask to duel if offered sword-ground.
 
 ### P2. The Crossroads
-The Road widens around a signpost with Pale-script arms pointing west (*estates; the forest turn*), east (*the Court*), and south (*the Queen's marches*). A newer arm, painted in a showman's letters, also points south: *OSWIN'S. TOMORROW.* Water from the Overflow Culvert (R7) pours from a grating in the north wall and runs across the Crossroads in a stone channel to a drain on the south side. Living travellers step over it; vampires take the Siphon (P16) underneath. The south road leaves the map here and becomes the depthcrawl (§17).
+The Road widens around a signpost with Pale-script arms pointing west (*estates; the forest turn*), east (*the Court*), and south (*the Queen's marches*). A newer arm, painted in a showman's letters, also points south: *OSWIN'S. TOMORROW.* Water from the Overflow Culvert (R7) pours from a grating in the north wall and runs across the Crossroads in a stone channel to a drain on the south side. Living travellers step over it; vampires take the Siphon (P16) underneath. The south road leaves the map here and becomes the depthcrawl (§18).
 
 ### P3. The Lidded Rest
-A coffin-inn: lidded berths, a bar, a stove, and **Footmen in Livery** (RPL p.45) serving. By day they are men in unconvincing toad and goat masks; at night the heads are real and the masks are gone. **Mother Sallow**, living, old and unshockable, sells blood, bread and berths (5 gp a night for the living, top row). She takes secrets as currency. **The pies contain people,** as aristocratic food in Voivodja does (RPL p.23); a PC who asks gets an honest answer. Here the hazard die rolls social events, not monsters. The inn has no mirrors, as a courtesy to its guests. **Veridical** sleeps here by day on a 2-in-6, her parasol hung on the berth; never when Vetch or Rook is present. **Rook** is house physician on odd nights. **Sir Ansel of the Ordo Perilous** has the corner berth. Eight months ago the **Lodger's** home stood here for a week, and there is still a ring on the floor where the kettle sat. Mother Sallow remembers two travellers talking late at that time, one in red, and will sell that memory for a secret of equal weight. Rumours (§20) are bought here.
+A coffin-inn: lidded berths, a bar, a stove, and **Footmen in Livery** (RPL p.45) serving. By day they are men in unconvincing toad and goat masks; at night the heads are real and the masks are gone. **Mother Sallow**, living, old and unshockable, sells blood, bread and berths (5 gp a night for the living, top row). She takes secrets as currency. **The pies contain people,** as aristocratic food in Voivodja does (RPL p.23); a PC who asks gets an honest answer. Here the hazard die rolls social events, not monsters. The inn has no mirrors, as a courtesy to its guests. **Veridical** sleeps here by day on a 2-in-6, her parasol hung on the berth; never when Vetch or Rook is present. **Rook** is house physician on odd nights. **Sir Ansel of the Ordo Perilous** has the corner berth. Eight months ago the **Lodger's** home stood here for a week, and there is still a ring on the floor where the kettle sat. Mother Sallow remembers two travellers talking late at that time, one in red, and will sell that memory for a secret of equal weight. Rumours (§21) are bought here.
 
 ### P4. The Tollhouse
 **Old Ceruse**, a Pale Pawn of the eighth rank with lead-white skin and a patient appetite (HP 13, grapple +8, charm, bite; Mor 9), keeps the toll: 1 gp per living head, or a secret. **And a tax:** roll on RPL p.158 and divide by ten. The register of travellers goes back decades. *Mote* appears in it every few weeks for eight months, always in a hurry. *Veridical* appears constantly. *The Collector* is always three days behind Mote. Five years back, one entry is not in Pale script at all. It is written in pencil block capitals: *PTE W. CRANE K.O.Y.L.I. WHICH WAY TO POP?* (Tommies called Poperinghe, the town behind Ypres, "Pop.") Ceruse took a secret from him as his toll and still has it: the boy was sixteen and had lied about his age to enlist. Ceruse will give it to anyone who knew him, since no one else will ever want it. The Hearts' Spades do not appear at all, because they cut into the Road without paying (P9). Ceruse is incandescent about it, and will waive every toll and tax for anyone who makes them pay.
@@ -643,7 +645,7 @@ The Road bends north-west here, and brick gives way to roots. Nine years ago thi
 A niche with a lamp that never goes out, and offerings of teeth and coins (22 gp). Taking the coins means your shadow falls toward the sun for a month, which every Pale traveller notices. Leaving an offering and praying grants one use of this: the next time you would take damage from sunlight or fire, halve it.
 
 ### P13. The Long Dark
-East, a collapse half-blocks the Road, and pawn chalk marks show a bypass crawl (one at a time, a turn). Among the pawns' neat symbols, in a rougher hand and older chalk, is an arrow pointing east into the dark and one word: *WIPERS*, the Tommies' name for Ypres. It isn't Crane's writing, if anyone has seen his (P4, M16). Beyond it the Road runs down toward the Pale Court, through the depths the mapmakers call Loach and Cod. The pawns say that below Cod, where the murder-holes are, something burbles, and you should turn back when you hear it. That is the Jabberwock (RPL p.57), and they are right. The depthcrawl (§17) starts here.
+East, a collapse half-blocks the Road, and pawn chalk marks show a bypass crawl (one at a time, a turn). Among the pawns' neat symbols, in a rougher hand and older chalk, is an arrow pointing east into the dark and one word: *WIPERS*, the Tommies' name for Ypres. It isn't Crane's writing, if anyone has seen his (P4, M16). Beyond it the Road runs down toward the Pale Court, through the depths the mapmakers call Loach and Cod. The pawns say that below Cod, where the murder-holes are, something burbles, and you should turn back when you hear it. That is the Jabberwock (RPL p.57), and they are right. The depthcrawl (§18) starts here.
 
 ### P14. The Mile-House
 An abandoned waystation. On its south wall is **a painted door**, a trompe-l'oeil Umber made as a joke for a patron, perfect down to the brass. From the far side it is a real door: it is the exit from the Grisaille Gallery (X2). Under a fallen shutter, protected from traffic, are **charcoal footprints** coming out of the painted door, eight months old. In the corner is a nest of blankets, and 243 marks scratched in the plaster: Mote's days, counted from here, because this is where Mote's memory begins. Outside, the Collector's chalk logs. Reading Departures here, Mote sees their own first departure, and knows at once what it is.
@@ -679,7 +681,7 @@ The manor's portrait gallery as it was before the fire, painted entirely in grey
 A room painted over many times: a nursery over a study over a chapel, the older rooms showing through where the paint is thin. **Scraping** a wall with a blade for a turn reveals an older door beneath the paint, and the doors are always in the same two places. One leads to the Studio That Was (X6), the other to the Gesso (X4). The pentimento double (Unfinished encounter 3) comes from here.
 
 ### X4. The Gesso
-Blank primed white in every direction, and **the Gesso** fog rolling across it (§6). There is no direction here except toward the faint stretcher bars of X5, which a PC can find by walking toward the smell of linseed, or by following the charcoal footprints if they came this way. Walk away from them and you are in the deeper Unfinished (§17).
+Blank primed white in every direction, and **the Gesso** fog rolling across it (§6). There is no direction here except toward the faint stretcher bars of X5, which a PC can find by walking toward the smell of linseed, or by following the charcoal footprints if they came this way. Walk away from them and you are in the deeper Unfinished (§18).
 
 ### X5. The Back of the Canvas
 Enormous wooden stretcher bars, tacks the size of tent pegs, and walls of raw linen lit from the other side. Through the linen, huge, is the silhouette of the green chair. **The slit** cut from the inside is a door of light. Step through it and you come out of the painting, into the vault (U14), past the Watchman. This is the only other way into the vault, and it is how B. L. left.
@@ -718,7 +720,97 @@ The Quiet Side of the Red King's mirror (P19). **Danger first:** this is where t
 
 ---
 
-## 17. The endless Road: a depthcrawl
+## 17. The key: Oswin's Venue
+
+South of the Crossroads (P2), where the signpost says **OSWIN'S. TOMORROW.** A theatre that is also a dining hall that is also a court, built for one event that has been ready for eight years and cannot be performed for want of one piece of casting. Nothing here is hostile. The danger is the frame: the building hands out roles, and a role is the one thing that disqualifies you from the part Oswin actually needs.
+
+**Running it.** The venue never rolls the maze's hazards. Use the Oswin's Venue encounter table (§7) on a hazard-die 1 or 2, and treat a locality result as the building rearranging an exit. Time does not pass here in any way the guests acknowledge; it is always tomorrow.
+
+### O1. The Portico
+The Road's south spur ends in a portico of painted canvas flats, built to look like marble and doing it well from any distance over ten feet. A board on an easel reads **TOMORROW**, in a hand that has repainted the same word many times. Two **Footmen in Livery** (RPL p.45) take coats, including coats from people who are not wearing any, and write each arrival's name on a card. Being on the guest list is not the same as being cast.
+
+**Danger first:** nothing here will hurt anyone. The exits are simply already being chosen for them. A PC who looks back at the way they came in makes a WIS save (target 10); on a failure that doorway is now somewhere else in the building, and the Footmen are very sorry, sir, madam.
+
+### O2. The Hall
+A long hall laid for a dinner that is also a coronation that is also a trial: a table for forty, a throne at the head, a witness box at the foot. **The guests are real**, and so is the outcome. They are Ordinaries, Pale minor gentry, two Clubs off duty, a Colorless envoy, and anyone the party has annoyed. They have been arriving for eight years and do not find this strange.
+
+Which of the three the evening turns out to be is not scheduled. It depends on what the unknowing performer does in the third act, so no guest can tell you, and each will tell you something different, courteously.
+
+**What the party can do here:** eat, be tried, be crowned, or object. Objecting means standing in the witness box, which is a role, and taking a role means knowing you have one, which is the one thing Oswin cannot use.
+
+### O3. The High Table
+The dais, the throne, and one chair that has never been sat in. **The place card on the empty chair is blank,** and has been rewritten so often that the card is furred at the edges. That is the unknowing performer's seat.
+
+**Oswin** is usually here, standing rather than sitting, and genuinely pleased to see anyone. He talks about the production with complete candour and does not lie about the casting problem: the role needs someone with genuine structural ignorance of the frame, which cannot be faked, and he has failed to source it for eight years. Asked whether a PC could play it, he says kindly that they disqualified themselves by asking.
+
+**If told about the Siren's always-tomorrow box,** he goes very quiet, then asks: *"What does it sound like?"* He listens with complete professional attention. He owns that box. He did not know he owned it, and he is surprised, which he should not be.
+
+### O4. The Green Room
+Mirrors with bulbs that have never been lit, a rail of costumes, and a shelf of masks labelled by role rather than name: *the Steward*, *the Bride*, *the Man Who Arrives Late*, *the Honest Witness*. The mask marked **the Honest Witness** is the only one without dust; it has been picked up and put down a great many times.
+
+**The mirrors are looking glasses** and open on the venue's Quiet Side, which is empty: a building that exists to be performed in has no twin worth speaking of. A PC who crosses finds the same room with no mirrors in it, and must return the way they came inside their WIS rounds (§6).
+
+**Something they probably won't find:** behind the costume rail, a crate of eleven-year-old invitations in Oswin's hand, addressed to the Umberhall household and never sent, because the Bird refused the commission.
+
+### O5. The Casting Office
+A desk, a ledger of auditions going back eleven years, and **the Script** on a lectern.
+
+The Script is bound, annotated and current, and it contains the whole evening, including several things that have not happened yet. Some of them concern the party by name once they have been in the building an hour. **A PC who reads it makes an INT save (target 10), and on a failure they are in it:** their part is now written, and the guests begin treating them as cast, greeting them by a role, making room, expecting things. That is not harmful in itself. It simply means that PC can never be the unknowing performer, and Oswin will look disappointed and then delighted, because a written part is still a part.
+
+The ledger records every candidate considered and rejected in eleven years. The last three entries are **Veridical**, **Mote**, and, in newer ink, one of the PCs.
+
+### O6. The Property Store
+Furniture, flats, and a stack of doors that lead nowhere until they are hung. **The Lodger's furniture is here:** a kettle, a good chair, a cat's dish, unmistakably from the Lodger's home and arrived without the Lodger. Oswin finds this meaningful and has had it dusted daily for weeks.
+
+It is not meaningful. The home goes wherever the most people are thinking of as the place they need to be, and Oswin thinks about this building constantly. Telling the Lodger where the furniture is will bring the Lodger here, which is a way of moving that home on purpose, if anyone works it out.
+
+### O7. The Exits You Didn't Choose
+A corridor of eleven unmarked doors, all faintly warm. The building supplies the exit it believes you need. Each opens somewhere the party has already been, chosen by the venue rather than by them, and no door opens on the same place twice.
+
+This is a real shortcut to almost anywhere in Umberhall, and a real way to be separated from the rest of the party.
+
+
+**The Script (d8).** What a reader finds written, already, in the present tense.
+
+| d8 | It says |
+|---|---|
+| 1 | The party's arrival, correct in every detail including what they were carrying. |
+| 2 | A death at the high table, the name left as a blank the width of a short word. |
+| 3 | The Bird's refusal, transcribed, with a note in the margin: *ask again in spring*. |
+| 4 | A line for the unknowing performer: eleven words, and none of them remarkable. |
+| 5 | The burning of a house, eleven years ago, staged as the second act of something. |
+| 6 | A scene in which a PC tells Veridical the truth, with her reply already written. |
+| 7 | The sound in the always-tomorrow box, described in stage directions rather than words. |
+| 8 | A curtain call, and a man taking a bow who does not get up again. |
+
+**The Exits You Didn't Choose (d11).** Where a door in O7 opens, once each.
+
+| d11 | The door opens on |
+|---|---|
+| 1 | The Lodge Gate (M1), from the inside of the gatekeeper's lodge. |
+| 2 | The Sundial Court (M20), behind the painter's hedge. |
+| 3 | The Lower Studio (U8), beside the green chair. |
+| 4 | The Great Cistern (R2), one step above the water. |
+| 5 | The Lidded Rest (P3), in the space a berth was just vacated from. |
+| 6 | The Mile-House (P14), through the painted door from the wrong side. |
+| 7 | The Grisaille Gallery (X2), which smells of linseed. |
+| 8 | The Quiet Side of wherever the party last stood (§16). |
+| 9 | The Spade Camp (P9), in the middle of it. |
+| 10 | The vault (U14), if it has been opened; otherwise the Stair of Sittings, sealed. |
+| 11 | The Portico (O1), which the building thinks is funny. |
+
+### O8. The Trap Room
+Under the stage: winches, sandbags, a lift, and the machinery for an entrance from below. **Danger first:** the counterweights are set for a body heavier than anyone present, and working the lift without adjusting them brings a sandbag down (DEX save, target 10, or 2d6).
+
+**The Bird's refusal, in writing.** Pinned to the foreman's board are three years of commissions from Oswin and three years of replies, each a single line citing professional ethics and the casualty rates at Oswin's previous events. The last, six months old, adds a second line: *I would carry an invitation to the lady in question regardless of its contents. That is the difficulty.*
+
+**The deadlock, and how to cut it.** Oswin needs Veridical to receive an invitation that does not tell her what she is being invited to, because her honesty is what would make genuine ignorance constructible. The Bird will deliver any letter to anybody, faithfully, which is exactly why it is useless here: she would read it, and then she would know. Oswin's own fix needs the Siren's box distracted at the right moment, which needs the Bird's cooperation, which the Bird will not give while the casualty rates stand.
+
+The party can cut it in several directions. Carry the invitation themselves, being bound by nobody's ethics. Bring the casualty rate down by surviving the production. Give Oswin the box, which is not the same as giving him the sound. Or tell Veridical, who cannot lie, and who will then have to decide what to do with a truth she was not meant to have.
+
+---
+
+## 18. The endless Road: a depthcrawl
 
 The keyed map ends at the Forest Turn (P11, west), the Long Dark (P13, east) and the south road from the Crossroads (P2). Beyond is the Road as it runs through the Once Palace's interiors, which go down forever (RPL p.12). It's logical and purposeful, and occasionally not. The structure owes itself to Emmy Allen's depthcrawls; the depth names are Voivodjan notation.
 
@@ -771,7 +863,7 @@ The keyed map ends at the Forest Turn (P11, west), the Long Dark (P13, east) and
 
 ---
 
-## 18. Consequences
+## 19. Consequences
 
 RPL's advice (p.26) is to ask three questions of anything significant the party does: who does this hurt, who benefits, and who is impressed? Answer them and you have the next adventure. The big levers in this dungeon, pre-answered:
 
@@ -787,11 +879,14 @@ RPL's advice (p.26) is to ask three questions of anything significant the party 
 | Saves Oswin with a drawn Study (M8, X6) | the Siren's always-tomorrow box, which goes silent | Oswin, and Veridical's deadlock | the painter, who wishes he hadn't |
 | Kills the Great Grub | Voivodja loses an oracle; the Pale King loses a mushroom supply | Vermeil's hedges | no one clever |
 | Takes a napkin from the Tea Siding (P18) | every Pale tax-collector's income | the party's purse | nobody; every clever creature despises them now |
+| Carries Oswin's invitation to Veridical themselves | Veridical, who now knows; the Bird's monopoly | Oswin, who can finally cast the part | the Pale King's court, who will attend |
+| Gives Oswin the always-tomorrow box | the Siren, who collected it | Oswin, who owns it anyway | nobody: he wanted the sound, not the box |
+| Survives the production and says so publicly | nothing | Oswin's casualty rate, and therefore the Bird's objection | the Bird, grudgingly |
 | Tells Mote | the Collector's case, philosophically | Mote, who finally has a reason | Perdita, who "changes the fee" |
 
 ---
 
-## 19. Treasure at a glance (gold standard, RPL p.23)
+## 20. Treasure at a glance (gold standard, RPL p.23)
 
 | Where | What | Value |
 |---|---|---|
@@ -830,7 +925,7 @@ Vetch's fee is 100 gp up front and 400 gp on delivery. Pask (P17) buys anything 
 
 ---
 
-## 20. Rumours (d12, at the Lidded Rest or the Lodge Gate)
+## 21. Rumours (d12, at the Lidded Rest or the Lodge Gate)
 
 | d12 | Rumour | True? |
 |---|---|---|
@@ -849,7 +944,7 @@ Vetch's fee is 100 gp up front and 400 gp on delivery. Pask (P17) buys anything 
 
 ---
 
-## 21. Ways this can end
+## 22. Ways this can end
 
 These are prompts, not plots; the party will do something else.
 
@@ -860,4 +955,6 @@ These are prompts, not plots; the party will do something else.
 - **Take the Queen of Spades' portrait and her head.** Every Spade in Voivodja is suddenly a political question, and so is the party.
 - **Cut the Road.** Flood the Siphon and the Pale House loses Umberhall's stretch of Road until someone pumps it out. The Water House gains a road, and Ebbet the Pale Rook wants a word.
 - **Carry the painter's messages.** Vermeil stops trimming the forty-seventh hedge. Nobody knows what a foreclusion does when the one watching it stops.
+- **Attend the production.** The evening resolves as a dinner, a coronation or a trial depending on the third act, and the party will be in the Script by then whether they read it or not. Whoever is crowned, tried or fed, the foreclusion at M8 is waiting for its cause, and Oswin is the man in the hedge taking the bow.
+- **Break Oswin's deadlock, or refuse to.** Either way someone finds out what they were not supposed to know: Veridical, or Oswin, or the party.
 - **Let the Hearts break in.** Madder, Vetch and Perdita meet in a round room forty feet underground with a painting of an empty chair, a queen's portrait, and the party holding the only exit, unless someone has a very small friend in the drain.

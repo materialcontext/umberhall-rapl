@@ -1,9 +1,10 @@
 """Generic v14 scene builder for any canonical layout: one Level per layout level, walls/pins bound to levels,
 change-level regions, and Dungeon Alchemist art/walls swapped in from da_exports/<chunk>/ when present."""
+import zlib
 import os
 import env
 from ids import fid
-import blueprint as BP, ingest_da as ID, render_levels as RL
+import blueprint as BP, ingest_da as ID, render_levels as RL, texture as FX
 from scenes import note_doc
 
 import env
@@ -19,7 +20,10 @@ def level_art(L, level, cells, walls, doors, report):
     lights = [l for l in getattr(L, "LIGHTS", []) if l[0] == level]
     try:
         svg = RL.render(L, level, cells, walls, doors, lights)
-        return env.rasterise(svg, 1.0, cache_key=f"art-{L.KEY}-{level}-{L.PPG}")
+        im = env.rasterise(svg, 1.0, cache_key=f"art-{L.KEY}-{level}-{L.PPG}")
+        # the grade (grain, damp staining, vignette) is a raster pass: NumPy does in a second what the
+        # renderer would take a minute over
+        return FX.grade(im, seed=(zlib.crc32((L.KEY + level).encode()) % 97) + 1)
     except env.NoRasteriser:
         report.append(f"{L.KEY}/{level}: no SVG rasteriser, using the plain render (install resvg for the painted maps)")
         return BP.render_level(L, level, cells, L.PPG)

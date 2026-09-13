@@ -37,6 +37,7 @@ def link_table():
         ("Red King's glass: P19 / Q6", ("beneath", "road", 11, 57, True), ("quiet", None, *q("dP15"), False), True, False, False, False),
         ("Empty frame: U10 / X1", ("beneath", "undercroft", 36, 3, True), ("unfinished", "unfinished", 5, 5, True), True, False, False, False),
         ("Painted door: P14 / X2", ("beneath", "road", 100, 76, True), ("unfinished", "unfinished", 27, 9, True), True, False, False, False),
+        ("South spur: the Crossroads / Oswin's portico", ("beneath", "road", 57, 72, True), ("oswin", "venue", 23, 32, True), True, False, False, False),
         ("Back of the canvas: U14 / X5", ("vault", "vault", 8, 2, True), ("unfinished", "unfinished", 42, 36, True), True, False, False, False),
     ]
 
