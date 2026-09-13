@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.6.0
+- **Fixed: the actors and items never arrived in the world.** The manifest never said which system the
+  module was for. Foundry drops system-specific documents from a pack that does not declare one, which is
+  why the scenes, journals, tables and macros all imported and the cast silently did not. The module now
+  declares a relationship to glog2d6 and names the system on every pack.
+- **The cast also ships as two browsable compendia**, Umberhall: Bestiary and Umberhall: Loot, so the
+  creatures and treasure can be dragged straight onto a scene or a sheet without importing the Adventure
+  at all, and as a second route in case the Adventure import misbehaves.
+
+## 1.5.0
+- **The cast uses the ordinary character sheet.** They were npc-type actors, which in this system carries
+  only hit points, attributes and a description, so every number sat in prose. They are characters now and
+  the sheet does the work: attack is 2d6 + level + bonus, defence is a rolled 2d6 + armour + Dex, and damage
+  is the weapon die plus the margin, exactly as the system computes it for a player.
+- Each creature's Def from the key became a piece of worn armour worth Def minus whatever its Dex already
+  gives, so the Defend button shows the number the key promises. Attack bonuses are split between level and
+  the manual bonus, and a creature's weaker attacks carry an attack penalty against its best one.
+- Movement is converted to the system's scale, social NPCs have reaction, diplomacy and intimidate bonuses,
+  and each has a class line: Vampire, Ordinary, Ooze, Garden Tool, Impresario.
+
 ## 1.4.0
 - **Forty actors and seventy-two items.** Every creature and named person the party can meet is now a
   glog2d6 NPC with attributes on the system's own 2-12 curve, its modifiers calculated the way the system
@@ -38,6 +58,26 @@
 - **Fixed non-reproducible art.** Texture seeds came from Python's `hash()`, which is salted per process,
   so every build produced different noise and never hit the render cache. Seeds are CRC32 now: the same
   map renders identically every time, and a rebuild takes two minutes instead of twenty.
+
+## 1.6.0
+- **Fixed: the actors and items never arrived in the world.** The manifest never said which system the
+  module was for. Foundry drops system-specific documents from a pack that does not declare one, which is
+  why the scenes, journals, tables and macros all imported and the cast silently did not. The module now
+  declares a relationship to glog2d6 and names the system on every pack.
+- **The cast also ships as two browsable compendia**, Umberhall: Bestiary and Umberhall: Loot, so the
+  creatures and treasure can be dragged straight onto a scene or a sheet without importing the Adventure
+  at all, and as a second route in case the Adventure import misbehaves.
+
+## 1.5.0
+- **The cast uses the ordinary character sheet.** They were npc-type actors, which in this system carries
+  only hit points, attributes and a description, so every number sat in prose. They are characters now and
+  the sheet does the work: attack is 2d6 + level + bonus, defence is a rolled 2d6 + armour + Dex, and damage
+  is the weapon die plus the margin, exactly as the system computes it for a player.
+- Each creature's Def from the key became a piece of worn armour worth Def minus whatever its Dex already
+  gives, so the Defend button shows the number the key promises. Attack bonuses are split between level and
+  the manual bonus, and a creature's weaker attacks carry an attack penalty against its best one.
+- Movement is converted to the system's scale, social NPCs have reaction, diplomacy and intimidate bonuses,
+  and each has a class line: Vampire, Ordinary, Ooze, Garden Tool, Impresario.
 
 ## 1.4.0
 - **Forty actors and seventy-two items.** Every creature and named person the party can meet is now a

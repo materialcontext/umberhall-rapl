@@ -11,6 +11,7 @@ MODULE_ID, VERSION = "umberhall", "0.4.0"
 ROOT = str(env.DIST / "umberhall")
 ASSETS = f"modules/{MODULE_ID}/assets"
 COLOR = "#3e6a33"
+SYSTEM = "glog2d6"
 
 def folder(name, kind, sort):
     return {"_id": fid("folder", kind, name), "name": name, "type": kind, "folder": None, "sorting": "m",
@@ -30,7 +31,7 @@ def handouts(folder_id):
 
 def main():
     env.rmtree(ROOT)
-    for d in ("scripts", "assets/scenes", "assets/handouts", "packs", "src/umberhall"): os.makedirs(f"{ROOT}/{d}", exist_ok=True)
+    for d in ("scripts", "assets/scenes", "assets/handouts", "packs", "src/umberhall", "src/bestiary", "src/loot"): os.makedirs(f"{ROOT}/{d}", exist_ok=True)
     text = K.load()
     F = {k: folder("Umberhall", k, 0) for k in ("Scene", "JournalEntry", "RollTable", "Macro", "Actor", "Item")}
     journal, idx = J.build(text, F["JournalEntry"]["_id"])
@@ -74,10 +75,35 @@ def main():
                 "description": "The Umberhall dungeon for GLOG 2d6 in Voivodja: scenes, GM key, roll tables and improvised-area generators.",
                 "authors": [{"name": "Umberhall GM"}], "compatibility": {"minimum": "14", "verified": "14"},
                 "esmodules": ["scripts/umberhall.mjs"],
-                "packs": [{"name": "umberhall", "label": "Umberhall (Adventure)", "path": "packs/umberhall", "type": "Adventure",
-                           "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}}]}
+                "relationships": {"systems": [{"id": SYSTEM, "type": "system",
+                                               "compatibility": {"minimum": "1.0.0"}}]},
+                "packs": [
+                    # a pack holding Actors or Items must name its system, or Foundry drops those documents
+                    {"name": "umberhall", "label": "Umberhall (Adventure)", "path": "packs/umberhall",
+                     "type": "Adventure", "system": SYSTEM, "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}},
+                    {"name": "umberhall-bestiary", "label": "Umberhall: Bestiary", "path": "packs/umberhall-bestiary",
+                     "type": "Actor", "system": SYSTEM, "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}},
+                    {"name": "umberhall-loot", "label": "Umberhall: Loot", "path": "packs/umberhall-loot",
+                     "type": "Item", "system": SYSTEM, "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}},
+                ]}
     json.dump(manifest, open(f"{ROOT}/module.json", "w", encoding="utf-8"), indent=2)
+    # the same documents again as standalone packs, so they can be browsed and dragged without importing
+    # every document in a standalone pack needs a key, embedded ones included:
+    # an actor is !actors!<id>, and each of its items is !actors.items!<actorId>.<itemId>
+    for doc in actors:
+        d = json.loads(json.dumps(doc))
+        d["_key"] = f"!actors!{d['_id']}"
+        for it in d.get("items", []): it["_key"] = f"!actors.items!{d['_id']}.{it['_id']}"
+        for ef in d.get("effects", []): ef["_key"] = f"!actors.effects!{d['_id']}.{ef['_id']}"
+        json.dump(d, open(f"{ROOT}/src/bestiary/{d['_id']}.json", "w", encoding="utf-8"))
+    for doc in loot:
+        d = json.loads(json.dumps(doc))
+        d["_key"] = f"!items!{d['_id']}"
+        for ef in d.get("effects", []): ef["_key"] = f"!items.effects!{d['_id']}.{ef['_id']}"
+        json.dump(d, open(f"{ROOT}/src/loot/{d['_id']}.json", "w", encoding="utf-8"))
     env.compile_pack(f"{ROOT}/src/umberhall", f"{ROOT}/packs/umberhall")
+    env.compile_pack(f"{ROOT}/src/bestiary", f"{ROOT}/packs/umberhall-bestiary")
+    env.compile_pack(f"{ROOT}/src/loot", f"{ROOT}/packs/umberhall-loot")
     print("compiled")
     shutil.rmtree(f"{ROOT}/src")   # source stays in the build tree, not the shipped module
     zpath = str(env.DIST / "umberhall.zip")
