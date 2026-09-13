@@ -240,6 +240,34 @@ async function buildUnfinishedScene(depth, intr, det) {
   });
 }
 
+/* ---------------- Folders ---------------- */
+/**
+ * Core does not always honour a document's folder when importing an Adventure: the folders appear, the
+ * documents land beside them. Every document this module ships carries a umberhall flag, so after an
+ * import we can put the strays where they belong. Safe to run by hand at any time.
+ */
+const FOLDER_NAME = "Umberhall";
+
+async function tidyFolders({ quiet = false } = {}) {
+  const moved = { Actor: 0, Item: 0, JournalEntry: 0, RollTable: 0, Scene: 0, Macro: 0 };
+  for (const [type, collection] of [["Actor", game.actors], ["Item", game.items], ["JournalEntry", game.journal],
+                                    ["RollTable", game.tables], ["Scene", game.scenes], ["Macro", game.macros]]) {
+    const mine = collection.filter(d => d.flags?.[MODULE] && !d.folder);
+    if (!mine.length) continue;
+    let folder = game.folders.find(f => f.type === type && f.name === FOLDER_NAME)
+      ?? await Folder.create({ name: FOLDER_NAME, type, color: "#3e6a33", sorting: "m" });
+    await collection.documentClass.updateDocuments(mine.map(d => ({ _id: d.id, folder: folder.id })));
+    moved[type] = mine.length;
+  }
+  const total = Object.values(moved).reduce((a, b) => a + b, 0);
+  if (!quiet) {
+    const detail = Object.entries(moved).filter(([, n]) => n).map(([t, n]) => `${n} ${t}`).join(", ");
+    ui.notifications.info(total ? `Umberhall: filed ${detail} into the Umberhall folders.`
+                                : "Umberhall: everything is already in its folder.");
+  }
+  return total;
+}
+
 /* ---------------- Registration ---------------- */
 export { FEATURES, LOCATION_FEATURE, rectWalls, DEPTH_NAME };
 Hooks.once("init", () => {
@@ -248,11 +276,18 @@ Hooks.once("init", () => {
   game.settings.register(MODULE, "clockState", { scope: "world", config: false, type: Object, default: {} });
   game.settings.register(MODULE, "quietState", { scope: "world", config: false, type: Object, default: { entries: [] } });
   game.settings.register(MODULE, "quietAutoTick", { scope: "world", config: false, type: Boolean, default: false });
+  Hooks.on("importAdventure", async (adventure) => {
+    if (!game.user.isActiveGM) return;
+    if (adventure?.pack?.startsWith(`${MODULE}.`) || adventure?.name === "Umberhall") {
+      await new Promise(r => setTimeout(r, 250));   // let core finish its own creates
+      await tidyFolders({ quiet: true });
+    }
+  });
   Hooks.on("updateCombat", (combat, changed) => {
     if (game.user.isActiveGM && ("round" in changed) && game.settings.get(MODULE, "quietAutoTick")) quietTick(1);
   });
 });
 Hooks.once("ready", () => {
   game.modules.get(MODULE).api = { hazardDie, mazeWalk, roadStretch, unfinished: () => roadStretch({ mode: "unfinished" }),
-    clocks: openClocks, quietTimer: openQuietTimer, quietTick };
+    clocks: openClocks, quietTimer: openQuietTimer, quietTick, tidyFolders };
 });

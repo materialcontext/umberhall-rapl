@@ -106,6 +106,23 @@ These are the book's rules this key leans on, summarised for the table. Read the
 - **The Red King's hunt.** Each week his pawns at the Hunting Glass (P19) call one of the household's Quiet Twins across and eat them, in death order, starting with the groom. Each one taken is a hedge's pose the party can no longer ask about on the Quiet Side (Q2).
 - **The Grub's brood.** Each week the root-grubs (R6) kill one of Vermeil's hedges from below. Roll d8. On a 1, it's a fire-hedge (roll d7 for which), and its pose withers; the step can then only be learned from the sketchbook (T3) or the Quiet Side.
 - **The forty-seventh hedge (M8)** reverts every dawn, with the frying crackle of a foreclusion.
+- **The visitors.** Someone who does not belong in the maze is in it every day, on their own business.
+  Deal one a day from the table below, without repeats until all eight have been used, then shuffle and
+  deal again. They arrive after breakfast and are gone by dark unless the party gives them a reason to stay.
+
+**Who is in the maze today (d8).**
+
+| d8 | Who | Where, and what they are doing |
+|---|---|---|
+| 1 | **Vetch's shadow** | Walking the walks alone, at a steady pace, with no Vetch attached to it. It is measuring: pacing out distances, stopping at every court, and turning back at the sundial. Vetch is at the Lodge Gate and will not discuss it. Follow the shadow for an hour and it walks the seven steps' route in the death order, which it has no business knowing. |
+| 2 | **Perdita** | In the Long Allée (M3), pacing the straight gravel and choosing her ground, because the challenged party picks the ground and she intends to be challenged. She will show any PC the seated knife duel, patiently, twice. She is also looking for a second, and considers everyone present a candidate. |
+| 3 | **Veridical** | Under her parasol in Livia's Walk (M19), among the roses, standing where the sixth hedge lies. She was on the guest ramp the night of the fire. Asked what she is doing she says, honestly, that she is paying her respects, and does not say to whom. She will not go near the sundial, and will not say why. |
+| 4 | **The Bird** | At the forty-seventh hedge (M8), perched on the outstretched hand, refusing a commission out loud to nobody. It has been refusing Oswin's invitations for three years, and comes here to do it properly. It will carry a message anywhere it has been, and leaves a feather. |
+| 5 | **The Collector** | Chalking tallies at the Cat Hedge grate (M5) and the mouth of the rabbit hole (M27), three days behind Mote as always. She is working out which holes in this garden lead onto the Road. If the party has been down either, she knows, and will trade what she knows for what they know. |
+| 6 | **Mote** | In the Ice House (M15) with the door pulled to, out of the Road's sight for a day. Reading Departures on the maze is unbearable here and they know it: eleven years of people leaving the same seven places. They will talk if approached alone, and bolt if approached by three. |
+| 7 | **Madder** | At the stray wicket (M21) under a flag of truce, walking the blue lobster, having come up the shaft to look at it rather than send a Spade. She is not digging today. She will trade generously for the wicket, and is genuinely delighted to meet anyone who will discuss croquet seriously. |
+| 8 | **Lord Oswin** | Anywhere, walking the maze slowly with a measuring eye, because a hedge maze with a burned house in it is a venue and he is eleven years into a casting problem. He is charming, accommodating, and asks each PC what they do. Nobody who knows they are being auditioned is any use to him, which he knows, and which does not stop him. *(If the party has not yet heard of Oswin, treat this as the first they know of him.)* |
+
 - **The Lodger** wakes up wherever the most people are thinking of as the place they need to be. Once the party has publicly taken Vetch's job and Perdita has filed notice, the Lodger's home is in the Sundial Court one morning. If the vault is opened, it moves into the vault.
 
 ### The maze as a pointcrawl

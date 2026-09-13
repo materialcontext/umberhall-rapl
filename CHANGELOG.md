@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.7.0
+- **Someone is in the maze every day who does not belong there.** A new clock deals one visitor a day from
+  a list of eight, without repeats until all eight have been used: Vetch's shadow pacing the walks with no
+  Vetch attached to it, Perdita choosing her ground in the Long Allée, Veridical paying respects among the
+  roses, the Bird refusing Oswin's commission out loud to nobody, the Collector chalking which holes lead
+  onto the Road, Mote hiding in the Ice House, Madder come up to look at the wicket herself, and Oswin
+  walking the maze with a measuring eye because it is a venue.
+- The Clocks macro deals and reports the visitor each morning and shows who is here on its status panel;
+  the same list is a roll table, Umberhall: Today's Visitor, if you would rather roll it.
+- Four things they leave behind are items: the Bird's feather, Perdita's glove, the Collector's chalk and
+  Madder's flag of truce, each of which does something on the Road or at the cutting.
+
+## 1.6.1
+- **Fixed: imported actors and items landed beside their folders instead of inside them.** Three things now
+  guarantee the structure. Every shipped document carries a module flag; the two compendia carry their own
+  folder documents, so Import All Content keeps the structure; and after an Adventure import the module
+  files any stray of its own into the right folder, creating it if core did not.
+- Added a macro, **Umberhall: File Into Folders**, which does the same thing on demand. Run it once if
+  anything is already loose in your world from an earlier import.
+
 ## 1.6.0
 - **Fixed: the actors and items never arrived in the world.** The manifest never said which system the
   module was for. Foundry drops system-specific documents from a pack that does not declare one, which is
@@ -58,6 +78,26 @@
 - **Fixed non-reproducible art.** Texture seeds came from Python's `hash()`, which is salted per process,
   so every build produced different noise and never hit the render cache. Seeds are CRC32 now: the same
   map renders identically every time, and a rebuild takes two minutes instead of twenty.
+
+## 1.7.0
+- **Someone is in the maze every day who does not belong there.** A new clock deals one visitor a day from
+  a list of eight, without repeats until all eight have been used: Vetch's shadow pacing the walks with no
+  Vetch attached to it, Perdita choosing her ground in the Long Allée, Veridical paying respects among the
+  roses, the Bird refusing Oswin's commission out loud to nobody, the Collector chalking which holes lead
+  onto the Road, Mote hiding in the Ice House, Madder come up to look at the wicket herself, and Oswin
+  walking the maze with a measuring eye because it is a venue.
+- The Clocks macro deals and reports the visitor each morning and shows who is here on its status panel;
+  the same list is a roll table, Umberhall: Today's Visitor, if you would rather roll it.
+- Four things they leave behind are items: the Bird's feather, Perdita's glove, the Collector's chalk and
+  Madder's flag of truce, each of which does something on the Road or at the cutting.
+
+## 1.6.1
+- **Fixed: imported actors and items landed beside their folders instead of inside them.** Three things now
+  guarantee the structure. Every shipped document carries a module flag; the two compendia carry their own
+  folder documents, so Import All Content keeps the structure; and after an Adventure import the module
+  files any stray of its own into the right folder, creating it if core did not.
+- Added a macro, **Umberhall: File Into Folders**, which does the same thing on demand. Run it once if
+  anything is already loose in your world from an earlier import.
 
 ## 1.6.0
 - **Fixed: the actors and items never arrived in the world.** The manifest never said which system the

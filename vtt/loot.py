@@ -173,6 +173,20 @@ LOOT = [
 ("An Invitation", G, "O5", 0, 0, "Eleven years of them in a crate behind the costume rail, in Oswin's hand, none ever sent. The "
  "Bird has refused the commission for three years, because his events have casualty rates.",
  "icons/sundries/documents/envelope-sealed-red.webp", 1),
+("A Large Feather", G, "M8, when the Bird visits", 0, 0, "Of no identifiable species. The Bird leaves one wherever it "
+ "has refused a commission properly. Shown to any pawn or porter on the Road, it buys a hearing: the Bird's professional "
+ "ethics are well known, and nobody wants to be the one who obstructed a delivery.",
+ "icons/commodities/materials/feather-white.webp", 1),
+("Perdita's Glove", G, "M3, when she visits", 0, 0, "Grey kid, worn soft at the knuckle. Under the Dueling Code a "
+ "challenge is issued by striking with a glove (RPL p.19), and this one has issued sixteen. Given rather than taken, it "
+ "lets the holder issue a challenge that binds on Pale ground; taken without asking, it is itself a challenge.",
+ "icons/equipment/hand/glove-leather-blue.webp", 1),
+("The Collector's Chalk", G, "M5 or M27, when she visits", 0, 0, "A stub of red chalk. Her tallies are a working index "
+ "of every hole in Voivodja that leads onto the Road. A PC who studies the marks for a turn can read them: they say which "
+ "way the forfeit went, and how long ago.", "icons/commodities/materials/chalk-red.webp", 1),
+("A Flag of Truce", G, "M21, when Madder visits", 0, 0, "A square of white silk on a surveyor's rod, stamped by the "
+ "Heart Queen's clerk. While it is carried openly, the Spades of the cutting will not attack, which is worth more than "
+ "it looks the day they break through into the Undercroft.", "icons/sundries/flags/banner-flag-white.webp", 1),
 ("A Ticket, Dated Tomorrow", G, "the cat", 0, 0, "For Oswin's production. It has been dated tomorrow for eleven years.",
  "icons/sundries/documents/document-sealed-brown-red.webp", 1),
 ]

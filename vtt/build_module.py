@@ -17,6 +17,12 @@ def folder(name, kind, sort):
     return {"_id": fid("folder", kind, name), "name": name, "type": kind, "folder": None, "sorting": "m",
             "sort": sort, "color": COLOR, "description": "", "flags": {}}
 
+def stamp(docs):
+    """Mark every document as ours, so the module can file strays into its folders after an import."""
+    for d in docs:
+        d.setdefault("flags", {}).setdefault("umberhall", {})["shipped"] = True
+    return docs
+
 def macro(name, command, img, sort, folder_id):
     return {"_id": fid("macro", name), "name": name, "type": "script", "img": img, "command": command,
             "scope": "global", "folder": folder_id, "sort": sort, "ownership": {"default": 0}, "flags": {}}
@@ -57,9 +63,11 @@ def main():
               macro("Umberhall: Next Road Stretch", f"{api}.roadStretch();", "icons/svg/door-exit.svg", 3, F["Macro"]["_id"]),
               macro("Umberhall: Deeper Unfinished", f"{api}.unfinished();", "icons/svg/mystery-man.svg", 4, F["Macro"]["_id"]),
               macro("Umberhall: Clocks", f"{api}.clocks();", "icons/svg/clockwork.svg", 5, F["Macro"]["_id"]),
-              macro("Umberhall: Quiet Side Timer", f"{api}.quietTimer();", "icons/svg/eye.svg", 6, F["Macro"]["_id"])]
+              macro("Umberhall: Quiet Side Timer", f"{api}.quietTimer();", "icons/svg/eye.svg", 6, F["Macro"]["_id"]),
+              macro("Umberhall: File Into Folders", f"{api}.tidyFolders();", "icons/svg/dice-target.svg", 7, F["Macro"]["_id"])]
     actors = CAST.actors(F["Actor"]["_id"])
     loot = CAST.items(F["Item"]["_id"])
+    for group in (journal, tables, macros, scenes, actors, loot): stamp(group)
     adv_id = fid("adventure", MODULE_ID)
     desc = ("<p>Umberhall: a hedge maze, a burned manor, a vault, cisterns, and the Pale Road. GLOG 2d6, level 2, Voivodja (A Red and Pleasant Land).</p>"
             "<p>Import to create the scenes, the GM key as journals (one page per area, linked from the map pins), the roll tables, and four macros "
@@ -88,6 +96,11 @@ def main():
                 ]}
     json.dump(manifest, open(f"{ROOT}/module.json", "w", encoding="utf-8"), indent=2)
     # the same documents again as standalone packs, so they can be browsed and dragged without importing
+    # the packs carry their own folder documents, so "Import All Content" keeps the structure
+    for kind, sub in (("Actor", "bestiary"), ("Item", "loot")):
+        f = dict(F[kind], _key=f"!folders!{F[kind]['_id']}")
+        json.dump(f, open(f"{ROOT}/src/{sub}/_folder.json", "w", encoding="utf-8"))
+
     # every document in a standalone pack needs a key, embedded ones included:
     # an actor is !actors!<id>, and each of its items is !actors.items!<actorId>.<itemId>
     for doc in actors:

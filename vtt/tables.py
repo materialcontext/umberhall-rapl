@@ -44,12 +44,16 @@ def build(text, folder_id):
     out = []
     t3 = K.md_tables(S[3]); t7 = K.md_tables(S[7]); t18 = K.md_tables(S[18]); t21 = K.md_tables(S[21])
     out.append(from_md("Umberhall: Hazard Die", "1d6", *t3[0], name_col=1))
+    vis = next((t for t in t3 if "Who" in t[0] and any("Where" in c for c in t[0])), None)
+    if vis: out.append(from_md("Umberhall: Today's Visitor", "1d8", *vis, name_col=1, desc_cols=(2,), desc_labels=("",)))
     layer_names = ["Encounters: Maze", "Encounters: Manor & Undercroft", "Encounters: Root Cisterns", "Encounters: Pale Road"]
     formulas = ["1d10", "1d8", "1d6", "1d12"]
     for nm, f, (h, rows) in zip(layer_names, formulas, t7):
         out.append(from_md("Umberhall: " + nm, f, h, rows, 1, (2,), ("Sign",)))
-    # the night result for the maze (1d10+1 = 11)
-    out[1]["results"].append(result("Umberhall: Encounters: Maze", 11, 11, "The Mourning Shears (night only)", "It is always the Shears at 11."))
+    # the night result for the maze (1d10+1 = 11); found by name, never by position
+    maze = next(t for t in out if t["name"] == "Umberhall: Encounters: Maze")
+    maze["results"].append(result("Umberhall: Encounters: Maze", 11, 11, "The Mourning Shears (night only)",
+                                  "It is always the Shears at 11."))
     for nm, lab in (("Encounters: Unfinished", "The Unfinished (d6).**"), ("Encounters: Quiet Side", "The Quiet Side (d6).**")):
         seg = S[7].split(lab, 1)[1].split("\n\n", 1)[0]
         if nm.endswith("Quiet Side"): seg = seg.split(". ", 2)[-1]   # drop the two lead-in sentences
