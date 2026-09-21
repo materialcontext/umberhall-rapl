@@ -39,6 +39,15 @@ def inline_list(name, formula, text):
         return t
     return table(name, formula, [result(name, int(n), int(n), tidy(t)) for n, t in items])
 
+def extra_tables():
+    """The matching tables written for Umberhall (tables_extra.py)."""
+    import tables_extra as TX
+    out = []
+    for name, formula, ref, intro, rows in TX.TABLES:
+        res = [result(name, lo, hi, n, d) for lo, hi, n, d in rows]
+        out.append(table(name, formula, res, f"<p>{intro}</p><p><i>Matches {ref}; entries written for Umberhall.</i></p>"))
+    return out
+
 def build(text, folder_id):
     S = {n: b for n, _, b in K.sections(text)}
     out = []
@@ -78,5 +87,6 @@ def build(text, folder_id):
     out.append(inline_list("Umberhall: The Children's Hoard", "1d8", hoard))
     sk = re.search(r'Roll d6 for which part becomes charcoal lines: (.+?)\. The part', S[6]).group(1)
     out.append(inline_list("Umberhall: Sketched Part", "1d6", sk.replace(', ', '; ')))
+    out += extra_tables()
     for t in out: t["folder"] = folder_id
     return out

@@ -13,6 +13,7 @@ import markdown, re
 from ids import fid
 from bestiary import BESTIARY
 from loot import LOOT
+import rpl_features as RPL
 
 def attr_mod(v):
     """The system's own curve (module/actor/systems/actor-attribute-system.mjs)."""
@@ -103,6 +104,63 @@ SOCIAL = {"Lord Oswin": dict(diplomacy=3, intimidate=1, reaction=2),
           "Pim": dict(sneak=2, hide=2),
           "Tallow Brother": dict(sneak=1)}
 
+# An actor's own feature that the book's version replaces (own name -> book name).
+SUPERSEDED = {
+    "Vampire Frailties": "Voivodjan Vampire", "Charm": "Charm Person or Monster",
+    "Becomes a Chess Piece": "White-Pawn Retreat", "Taxes You": "Pale House Taxes",
+    "Crosses Running Water": "Nephilidian Vampire", "Burrow and Climb": "Burrows and Climbs",
+    "Becomes a Centipede": "Centipede Retreat", "Stopped by Water": "Voivodjan Vampire",
+    "Triple Speed": "Burst of Speed", "Mistakes the Shrunken for Staff": "Takes the Shrunken for Staff",
+    "One True Thing a Day": "Oracle", "Changes Size": "Size Unseen",
+    "Immune to Heat and Lightning": "Cold and Heat", "Will Not Attack Vampires": "Will Not Bite a Vampire",
+}
+# Book features an actor should NOT take, because the key says otherwise or its own version is more specific.
+SKIP = {
+    "Ebbet, a Pale Rook": {"Right-Handed"},                       # the key makes him left-handed
+    "Madder, 6 of Diamonds": {"Walks a Lobster", "Tarts, Pepper and Croquet"},
+    "The Pudding": {"Eaten With Forks"}, "The Sleeper": set(),
+}
+# For a group that only partly applies, the features to take from it.
+ONLY = {"Night-Horse": {"Avenges Its Rider"}}
+EATEN = {"The Pudding": "Eaten With Forks", "The Sleeper": "Sleep-Bringing"}   # own "Eaten" -> book
+
+def _norm(n):
+    return "".join(ch for ch in n.lower() if ch.isalnum())
+
+def book_features(name, own):
+    """The RPL features for an actor, minus any it already has under the same (or a near) name."""
+    have = {_norm(f[0]) for f in own}
+    groups = {**RPL.SHARED, **RPL.GROUPS}
+    extra = []
+    for g in RPL.ACTOR_FEATURES.get(name, []):
+        for fname, desc in groups[g]:
+            if fname in SKIP.get(name, ()): continue
+            if name in ONLY and fname not in ONLY[name]: continue
+            if _norm(fname) in have or _norm(fname).rstrip("s") in have: continue
+            have.add(_norm(fname)); extra.append((fname, desc + f" <i>(RPL: {g})</i>"))
+    added = {e[0] for e in extra}
+    replaces = dict(SUPERSEDED)
+    if name in EATEN: replaces["Eaten"] = EATEN[name]
+    kept = [f for f in own if not (f[0] in replaces and replaces[f[0]] in added)]
+    return kept, extra
+
+def feature_library(root_id):
+    """Every RPL feature as an Item, filed one folder per creature under a root folder."""
+    folders = [{"_id": root_id, "name": "A Red and Pleasant Land", "type": "Item", "folder": None, "sorting": "a",
+                "sort": 0, "color": "#7a1f22", "description": "", "flags": {}}]
+    items = []
+    for gi, (group, feats) in enumerate(list(RPL.SHARED.items()) + list(RPL.GROUPS.items())):
+        fid_ = fid("folder", "rpl", group)
+        folders.append({"_id": fid_, "name": group, "type": "Item", "folder": root_id, "sorting": "a",
+                        "sort": gi * 100, "color": None, "description": "", "flags": {}})
+        for n, d in feats:
+            it = _feature("rpl-" + group, n, d)
+            it["folder"] = fid_
+            it["system"]["classSource"] = f"A Red and Pleasant Land: {group}"
+            it["flags"] = {"umberhall": {"shipped": True, "rpl_group": group}}
+            items.append(it)
+    return folders, items
+
 def actors(folder_id):
     out = []
     for (name, hp, at, defence, morale, move, desc, weapons, feats, img) in BESTIARY:
@@ -112,8 +170,9 @@ def actors(folder_id):
         bonus = max(0, primary - level)
         dex_bonus = max(0, attr_mod(at["dex"]))
         armour = _armour(name, defence, dex_bonus)
+        feats, extra = book_features(name, feats)
         items = [_weapon(name, *w, primary=primary) for w in weapons] + \
-                ([armour] if armour else []) + [_feature(name, *f) for f in feats]
+                ([armour] if armour else []) + [_feature(name, *f) for f in feats + extra]
         skills = {k: {"bonus": 0, "breakdown": []} for k in
                   ("sneak", "hide", "disguise", "reaction", "diplomacy", "intimidate")}
         for k, v in SOCIAL.get(name, {}).items(): skills[k]["bonus"] = v

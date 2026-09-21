@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.9.0
+- **Ten random tables matching the book's**, each with the same die and job as its original in the Tables &
+  Resources chapter but written for Umberhall, so every result points at a place or person that exists here:
+  Hooks, Duel Injuries, Events in the Slow War, Pale House Taxes, I Search the Body (with the book's
+  cross-it-out convention), What Are They Doing?, Where Have You Been? (for missed sessions), Maze
+  Complications, Undercroft Perplexities, and Things in the Hedges. 186 entries.
+- They are roll tables, and also a journal, Umberhall 11: Random Tables, with a page per table and a link on
+  each that rolls the real thing.
+- The Pale House Taxes feature now points at the new taxes table, so a bored pawn has something to levy.
+
+## 1.8.0
+- **Every non-stat feature in the book's bestiary is now a feature item**: 219 of them across 51 creatures
+  and families, from the Cheshire Cat's partial vanishing and the Hatter's drunken timecraft to the Red Rook's
+  riddle hold, the Jabberwock's burble and the Unicorn walking out from behind a different tree. They are in
+  a new compendium, A Red and Pleasant Land: Features, filed one folder per creature, for building your own.
+- The shared rules from Vampires in General are features too: the bite, staking through the heart and the
+  +2 per restrained limb, sunlight and garlic and holy water, how a victim rises and the 42 hours to save
+  them, the Ritual of Unbinding, and what separates a Voivodjan vampire from a Nephilidian one.
+- The module's own actors carry the features that apply to them. Where an actor already had its own
+  version, the book's replaces it only if it says the same thing; Ebbet stays left-handed, and Madder keeps
+  her own lobster.
+- All text is paraphrased, with the book's page and creature cited, so you will want your copy to hand.
+
 ## 1.7.0
 - **Someone is in the maze every day who does not belong there.** A new clock deals one visitor a day from
   a list of eight, without repeats until all eight have been used: Vetch's shadow pacing the walks with no
@@ -78,6 +101,29 @@
 - **Fixed non-reproducible art.** Texture seeds came from Python's `hash()`, which is salted per process,
   so every build produced different noise and never hit the render cache. Seeds are CRC32 now: the same
   map renders identically every time, and a rebuild takes two minutes instead of twenty.
+
+## 1.9.0
+- **Ten random tables matching the book's**, each with the same die and job as its original in the Tables &
+  Resources chapter but written for Umberhall, so every result points at a place or person that exists here:
+  Hooks, Duel Injuries, Events in the Slow War, Pale House Taxes, I Search the Body (with the book's
+  cross-it-out convention), What Are They Doing?, Where Have You Been? (for missed sessions), Maze
+  Complications, Undercroft Perplexities, and Things in the Hedges. 186 entries.
+- They are roll tables, and also a journal, Umberhall 11: Random Tables, with a page per table and a link on
+  each that rolls the real thing.
+- The Pale House Taxes feature now points at the new taxes table, so a bored pawn has something to levy.
+
+## 1.8.0
+- **Every non-stat feature in the book's bestiary is now a feature item**: 219 of them across 51 creatures
+  and families, from the Cheshire Cat's partial vanishing and the Hatter's drunken timecraft to the Red Rook's
+  riddle hold, the Jabberwock's burble and the Unicorn walking out from behind a different tree. They are in
+  a new compendium, A Red and Pleasant Land: Features, filed one folder per creature, for building your own.
+- The shared rules from Vampires in General are features too: the bite, staking through the heart and the
+  +2 per restrained limb, sunlight and garlic and holy water, how a victim rises and the 42 hours to save
+  them, the Ritual of Unbinding, and what separates a Voivodjan vampire from a Nephilidian one.
+- The module's own actors carry the features that apply to them. Where an actor already had its own
+  version, the book's replaces it only if it says the same thing; Ebbet stays left-handed, and Madder keeps
+  her own lobster.
+- All text is paraphrased, with the book's page and creature cited, so you will want your copy to hand.
 
 ## 1.7.0
 - **Someone is in the maze every day who does not belong there.** A new clock deals one visitor a day from

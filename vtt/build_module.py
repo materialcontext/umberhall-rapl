@@ -35,9 +35,23 @@ def handouts(folder_id):
     return {"_id": jid, "name": "Umberhall: Player Handouts", "pages": [page], "folder": folder_id,
             "sort": 99 * 100000, "ownership": {"default": 0}, "flags": {}, "categories": []}
 
+def tables_journal(folder_id, table_ids):
+    """The matching tables as a readable journal, one page each, with a link to roll the real table."""
+    import tables_extra as TX
+    pages = []
+    for i, (name, formula, ref, intro, rows) in enumerate(TX.TABLES):
+        body = "".join(f"<tr><td>{lo if lo == hi else f'{lo}-{hi}'}</td><td><b>{n}</b></td><td>{d}</td></tr>"
+                       for lo, hi, n, d in rows)
+        roll = f"@UUID[RollTable.{table_ids[name]}]{{Roll {name.replace('Umberhall: ', '')}}}" if name in table_ids else ""
+        html = (f"<p>{intro}</p><p><i>Matches {ref}; entries written for Umberhall.</i> {roll}</p>"
+                f"<table><thead><tr><th>{formula}</th><th>Result</th><th></th></tr></thead><tbody>{body}</tbody></table>")
+        pages.append(J.page_doc(name.replace("Umberhall: ", ""), html, fid("page", "tables", name), (i + 1) * 100000))
+    return {"_id": fid("journal", "random-tables"), "name": "Umberhall 11: Random Tables", "pages": pages,
+            "folder": folder_id, "sort": 11 * 100000 + 50000, "ownership": {"default": 0}, "flags": {}, "categories": []}
+
 def main():
     env.rmtree(ROOT)
-    for d in ("scripts", "assets/scenes", "assets/handouts", "packs", "src/umberhall", "src/bestiary", "src/loot"): os.makedirs(f"{ROOT}/{d}", exist_ok=True)
+    for d in ("scripts", "assets/scenes", "assets/handouts", "packs", "src/umberhall", "src/bestiary", "src/loot", "src/features"): os.makedirs(f"{ROOT}/{d}", exist_ok=True)
     text = K.load()
     F = {k: folder("Umberhall", k, 0) for k in ("Scene", "JournalEntry", "RollTable", "Macro", "Actor", "Item")}
     journal, idx = J.build(text, F["JournalEntry"]["_id"])
@@ -45,6 +59,7 @@ def main():
     how = J.page_doc("How to use this module", J.to_html(J.link_refs(open(env.VTT / "module_src" / "how_to_use.md", encoding="utf-8").read(), idx)), fid("page", "how-to-use"), 1)
     journal[0]["pages"].insert(0, how)
     tables = TB.build(text, F["RollTable"]["_id"])
+    journal.append(tables_journal(F["JournalEntry"]["_id"], {t["name"]: t["_id"] for t in tables}))
     scenes = SC.build(idx, F["Scene"]["_id"], f"{ASSETS}/scenes")
     SC.render_images(f"{ROOT}/assets/scenes")
     by_key = {"surface": scenes[0], "quiet": scenes[1]}
@@ -93,6 +108,8 @@ def main():
                      "type": "Actor", "system": SYSTEM, "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}},
                     {"name": "umberhall-loot", "label": "Umberhall: Loot", "path": "packs/umberhall-loot",
                      "type": "Item", "system": SYSTEM, "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}},
+                    {"name": "rpl-features", "label": "A Red and Pleasant Land: Features", "path": "packs/rpl-features",
+                     "type": "Item", "system": SYSTEM, "ownership": {"PLAYER": "NONE", "ASSISTANT": "OWNER"}, "flags": {}},
                 ]}
     json.dump(manifest, open(f"{ROOT}/module.json", "w", encoding="utf-8"), indent=2)
     # the same documents again as standalone packs, so they can be browsed and dragged without importing
@@ -117,6 +134,14 @@ def main():
     env.compile_pack(f"{ROOT}/src/umberhall", f"{ROOT}/packs/umberhall")
     env.compile_pack(f"{ROOT}/src/bestiary", f"{ROOT}/packs/umberhall-bestiary")
     env.compile_pack(f"{ROOT}/src/loot", f"{ROOT}/packs/umberhall-loot")
+    # every RPL feature, one folder per creature, for building your own
+    lib_folders, lib_items = CAST.feature_library(fid("folder", "rpl-root"))
+    for f in lib_folders:
+        json.dump(dict(f, _key=f"!folders!{f['_id']}"), open(f"{ROOT}/src/features/_f_{f['_id']}.json", "w", encoding="utf-8"))
+    for it in lib_items:
+        json.dump(dict(it, _key=f"!items!{it['_id']}"), open(f"{ROOT}/src/features/{it['_id']}.json", "w", encoding="utf-8"))
+    env.compile_pack(f"{ROOT}/src/features", f"{ROOT}/packs/rpl-features")
+    print(f"feature library: {len(lib_items)} features in {len(lib_folders) - 1} folders")
     print("compiled")
     shutil.rmtree(f"{ROOT}/src")   # source stays in the build tree, not the shipped module
     zpath = str(env.DIST / "umberhall.zip")
