@@ -14,6 +14,7 @@ from ids import fid
 from bestiary import BESTIARY
 from loot import LOOT
 import rpl_features as RPL
+import wounds_data as WD
 
 def attr_mod(v):
     """The system's own curve (module/actor/systems/actor-attribute-system.mjs)."""
@@ -196,7 +197,9 @@ def actors(folder_id):
                 "inventory": {"slots": {"max": 6, "used": 0}, "encumbrance": 0},
                 "wounds": {"count": 0, "list": [], "effects": {"statReductions": {}, "movementReduction": 0,
                             "noHealing": False, "attackPenalty": 0, "defensePenalty": 0, "reactionPenalty": 0}},
-                "torch": {"lit": False, "activeTorchId": None}},
+                "torch": {"lit": False, "activeTorchId": None},
+                # what this creature does to you: glog2d6 reads this as the table its blows draw from
+                "woundTable": WD.table_name(WD.ACTOR_TABLES[name]) if name in WD.ACTOR_TABLES else ""},
             "items": items, "effects": [], "folder": folder_id, "sort": len(out) * 1000,
             "prototypeToken": {"name": name, "displayName": 20, "actorLink": False, "width": 1, "height": 1,
                                "texture": {"src": img, "scaleX": 1, "scaleY": 1}, "sight": {"enabled": False},

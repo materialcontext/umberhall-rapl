@@ -11,7 +11,9 @@ ACTOR_FEATURES: which of this module's actors carry which groups.
 SHARED = {
  "Vampires": [
   ("Vampire Bite", "After a successful grapple or Charm it bites automatically the next round for 1d4 and drains a level "
-   "(or hit die), taking the victim's levels and hit points as its own. It does nothing else in a round it bites. (RPL p.82)"),
+   "(or hit die), taking the victim's levels and hit points as its own. It does nothing else in a round it bites. "
+   "<b>Every bite carries the Turning:</b> anyone who dies of it rises in its house (see Makes Its Own), whatever "
+   "wound it left. (RPL p.82)"),
   ("Charm Person or Monster", "Works as the spell. A charmed victim can be bitten the following round."),
   ("Staked Through the Heart", "A natural 20 with a wooden stake, by someone who declared they were staking it, is through "
    "the heart. If two or more of its limbs are held, a modified 22 or better counts, with +2 per limb restrained. A failed "

@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.11.0
+- **A wound table for every character in A Red and Pleasant Land**: all 47 creatures and people in the bestiary,
+  41 of them new, 324 wounds in all. Each is unique to the thing that inflicts it. The Heart Queen makes you crawl
+  and turns your own spells back on you; the Hatter steals a round of your life or ages you a year; the Duchess
+  turns one hand into a trotter out of mercy; the Red Rook's riddles hurt when you give up; the Sphinx tells you
+  something true about yourself; the Jabberwock's snicker-snack takes a limb; the Unicorn stakes you as if you were
+  one of them.
+- Vampires keep a slot or two for plain violence where their strength matters, such as a king who throws you into
+  a wall one-handed, or a queen who breaks a collarbone with one hand, but most of their wounds are their own:
+  retreat forms, charms, tattoos, tithes, taxes and verdicts.
+- Every book character in this module now inflicts from its own table. The generic Vampire and Beast tables stay
+  for your own creatures; here only the bats, rats, eels and root-grubs, which the book does not describe, use Beast.
+
+## 1.10.1
+- **The Turning is part of every vampire bite, not a wound.** It is gone from the Vampire wound table and written
+  into the Vampire Bite feature on all eleven vampires: anyone who dies of a bite rises in its house, whatever
+  wound it left.
+- Its place at the bottom of the table is taken by *Opened to the Spine*: the throat torn open to the bone, and
+  the vampire drinking with its face inside the wound. Two wounds, death on a failed save, no healing or speech
+  above a whisper until a doctor closes it, and a scar that pulls the head aside for life.
+- *Opened at the Neck* becomes *Torn at the Wrist*, so the table does not open the throat twice.
+
+## 1.10.0
+- **Wounds, for glog2d6's new wound system.** Thirteen wound tables, 78 authored wounds. In the system a
+  creature's table is what it does *to* you, named in the Inflicts From field on its sheet, so each creature now
+  leaves marks of its own: two neat holes at the throat that itch when a vampire is near; a finger trimmed off
+  by the Mourning Shears and dropped among the clippings; a tove that came for one particular organ; varnish
+  set hard in the joints; charcoal that draws on you instead of cutting you, and at worst leaves you a Study.
+- A default **Vampire** table and a default **Beast** table, plus eleven of their own for the Shears, the
+  toves, the hedge-wasps, the Cinderlings, the Varnish, the Studies, the Pudding, the Great Grub, the Red Pawns'
+  needle legs, the Water House's lamprey mouths and Ebbet's morningstar. People with ordinary weapons stay on the
+  world default.
+- Every table rolls 1d6 plus the damage taken past 0 HP, so severity follows the blow: a scratch never turns
+  you, and The Turning needs six past zero.
+- Effects use only what the system reads: stat reductions, movement caps, no or slow healing, broken sleep,
+  staying conscious in combat, death on a failed save, and wounds that only heal on revenge, from a doctor or
+  with a prosthetic. The wounds are in a new compendium, Umberhall: Wounds, and there is a journal to read them.
+
 ## 1.9.0
 - **Ten random tables matching the book's**, each with the same die and job as its original in the Tables &
   Resources chapter but written for Umberhall, so every result points at a place or person that exists here:
@@ -101,6 +139,44 @@
 - **Fixed non-reproducible art.** Texture seeds came from Python's `hash()`, which is salted per process,
   so every build produced different noise and never hit the render cache. Seeds are CRC32 now: the same
   map renders identically every time, and a rebuild takes two minutes instead of twenty.
+
+## 1.11.0
+- **A wound table for every character in A Red and Pleasant Land**: all 47 creatures and people in the bestiary,
+  41 of them new, 324 wounds in all. Each is unique to the thing that inflicts it. The Heart Queen makes you crawl
+  and turns your own spells back on you; the Hatter steals a round of your life or ages you a year; the Duchess
+  turns one hand into a trotter out of mercy; the Red Rook's riddles hurt when you give up; the Sphinx tells you
+  something true about yourself; the Jabberwock's snicker-snack takes a limb; the Unicorn stakes you as if you were
+  one of them.
+- Vampires keep a slot or two for plain violence where their strength matters, such as a king who throws you into
+  a wall one-handed, or a queen who breaks a collarbone with one hand, but most of their wounds are their own:
+  retreat forms, charms, tattoos, tithes, taxes and verdicts.
+- Every book character in this module now inflicts from its own table. The generic Vampire and Beast tables stay
+  for your own creatures; here only the bats, rats, eels and root-grubs, which the book does not describe, use Beast.
+
+## 1.10.1
+- **The Turning is part of every vampire bite, not a wound.** It is gone from the Vampire wound table and written
+  into the Vampire Bite feature on all eleven vampires: anyone who dies of a bite rises in its house, whatever
+  wound it left.
+- Its place at the bottom of the table is taken by *Opened to the Spine*: the throat torn open to the bone, and
+  the vampire drinking with its face inside the wound. Two wounds, death on a failed save, no healing or speech
+  above a whisper until a doctor closes it, and a scar that pulls the head aside for life.
+- *Opened at the Neck* becomes *Torn at the Wrist*, so the table does not open the throat twice.
+
+## 1.10.0
+- **Wounds, for glog2d6's new wound system.** Thirteen wound tables, 78 authored wounds. In the system a
+  creature's table is what it does *to* you, named in the Inflicts From field on its sheet, so each creature now
+  leaves marks of its own: two neat holes at the throat that itch when a vampire is near; a finger trimmed off
+  by the Mourning Shears and dropped among the clippings; a tove that came for one particular organ; varnish
+  set hard in the joints; charcoal that draws on you instead of cutting you, and at worst leaves you a Study.
+- A default **Vampire** table and a default **Beast** table, plus eleven of their own for the Shears, the
+  toves, the hedge-wasps, the Cinderlings, the Varnish, the Studies, the Pudding, the Great Grub, the Red Pawns'
+  needle legs, the Water House's lamprey mouths and Ebbet's morningstar. People with ordinary weapons stay on the
+  world default.
+- Every table rolls 1d6 plus the damage taken past 0 HP, so severity follows the blow: a scratch never turns
+  you, and The Turning needs six past zero.
+- Effects use only what the system reads: stat reductions, movement caps, no or slow healing, broken sleep,
+  staying conscious in combat, death on a failed save, and wounds that only heal on revenge, from a doctor or
+  with a prosthetic. The wounds are in a new compendium, Umberhall: Wounds, and there is a journal to read them.
 
 ## 1.9.0
 - **Ten random tables matching the book's**, each with the same die and job as its original in the Tables &
