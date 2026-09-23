@@ -42,7 +42,7 @@ def T(intro, *rows):
         name, text, code = r[:3]
         out.append(dict(name=name, text=text, part=r[3] if len(r) > 3 else "", maimed=r[4] if len(r) > 4 else "",
                         fx=parse(code, i)))
-    assert len(out) == 6, intro
+    assert len(out) in (6, 10), intro
     return intro, out
 
 RPL = {

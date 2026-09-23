@@ -12,7 +12,8 @@ reaches the last. Effect keys are the system's own (data/wounds.json):
   autoRemoval.   specialRemoval: revenge | medical | prosthetic | last_wound | stitches (the default)
 """
 
-BANDS = [(1, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 99)]
+# ten bands, so a table has ten results and the die reads finely: 1d6 + damage past 0 HP
+BANDS = [(1, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 11), (12, 99)]
 FORMULA = "1d6 + @excess"
 
 def W(name, text, part="", maimed="", **fx):
@@ -266,6 +267,7 @@ ACTOR_TABLES = {
     "Ebbet, a Pale Rook": "Pale Rook", "Night-Horse": "Horses", "A Rabbit": "The Rabbit",
     "Footman in Livery": "Footmen in Livery", "The Pseudoturtle": "The Pseudoturtle", "The Sleeper": "The Sleeper",
     "Tove": "Tove", "The Pudding": "The Pudding", "The Great Grub": "The Great Grub",
+    "Lord Oswin": "Lord Oswin",   # the other shapers' tables are here for their own sheets
     # Umberhall's own
     "The Mourning Shears": "The Mourning Shears", "Hedge-Wasp Swarm": "Hedge-Wasps", "Cinderling": "Cinderlings",
     "The Varnish": "The Varnish", "Study": "Sketched", "Study of a Watchman": "Sketched",
@@ -276,6 +278,24 @@ ACTOR_TABLES = {
 # a table for every character in A Red and Pleasant Land's bestiary
 import wounds_rpl as _RPL
 TABLES.update(_RPL.RPL)
+
+# Four more wounds per table, interleaved by severity: two among the light results, two among the heavy.
+import wounds_extra as _EX
+import wounds_shapers as _SH
+
+def _merge(six, extra):
+    a, b, c, d = extra
+    return [six[0], a, six[1], b, six[2], six[3], c, six[4], d, six[5]]
+
+for _k, _x in _EX.EXTRA.items():
+    _intro, _six = TABLES[_k]
+    TABLES[_k] = (_intro, _merge(_six, [dict(name=n, text=t, part=p_, maimed=m, fx=_RPL.parse(code, i))
+                                        for i, (n, t, code, p_, m) in enumerate(_x)]))
+TABLES.update(_SH.SHAPERS)
+for _k, (_i, _w) in TABLES.items():
+    assert len(_w) == 10, f"{_k} has {len(_w)}"
+    for _j, _wd in enumerate(_w):        # rebalance the max-HP reroll across ten bands
+        _wd["fx"]["hpReroll"] = "1d6" if _j < 4 else "1d8"
 
 def table_name(key):
     return f"Umberhall Wounds: {key}"

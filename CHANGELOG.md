@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.12.0
+- **Every wound table now has ten results**, up from six: 66 tables, 660 wounds. The die reads finely, band by
+  band, from 1d6 plus the damage taken past 0 HP, so a scratch and a killing blow land in different places.
+- **Twelve new tables for the characters who shaped this module**: Vermeil, Vetch, Perdita, Veridical, Rook, the
+  Siren, the Bird, the Lodger, the Collector, Mote, Mirch and Lord Oswin. Most of them would rather not fight,
+  so their wounds are largely what it costs to have been near them: Vermeil weeping while he hits you, Vetch's
+  lien served and his shadow's work, Perdita's glove and her seated duel, Veridical saying the true thing in
+  front of everyone, the Collector's chalk tally and her receipt, the Lodger's cat knowing you now, and Oswin's
+  understudy, who has been learning your walk and your voice.
+- Oswin's actor inflicts from his own table; the other eleven are there for the sheets you brought.
+
 ## 1.11.0
 - **A wound table for every character in A Red and Pleasant Land**: all 47 creatures and people in the bestiary,
   41 of them new, 324 wounds in all. Each is unique to the thing that inflicts it. The Heart Queen makes you crawl
@@ -139,6 +150,17 @@
 - **Fixed non-reproducible art.** Texture seeds came from Python's `hash()`, which is salted per process,
   so every build produced different noise and never hit the render cache. Seeds are CRC32 now: the same
   map renders identically every time, and a rebuild takes two minutes instead of twenty.
+
+## 1.12.0
+- **Every wound table now has ten results**, up from six: 66 tables, 660 wounds. The die reads finely, band by
+  band, from 1d6 plus the damage taken past 0 HP, so a scratch and a killing blow land in different places.
+- **Twelve new tables for the characters who shaped this module**: Vermeil, Vetch, Perdita, Veridical, Rook, the
+  Siren, the Bird, the Lodger, the Collector, Mote, Mirch and Lord Oswin. Most of them would rather not fight,
+  so their wounds are largely what it costs to have been near them: Vermeil weeping while he hits you, Vetch's
+  lien served and his shadow's work, Perdita's glove and her seated duel, Veridical saying the true thing in
+  front of everyone, the Collector's chalk tally and her receipt, the Lodger's cat knowing you now, and Oswin's
+  understudy, who has been learning your walk and your voice.
+- Oswin's actor inflicts from his own table; the other eleven are there for the sheets you brought.
 
 ## 1.11.0
 - **A wound table for every character in A Red and Pleasant Land**: all 47 creatures and people in the bestiary,
