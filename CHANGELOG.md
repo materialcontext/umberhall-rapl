@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.13.0
+- **Twenty newcomers**, none of them in the house part of the Undercroft, each with a want, a need, a conflict
+  and a thread to someone already here: a cheating chevalier running faro at the Crossroads, a deserter in a dead
+  officer's coat, a widow trying to end her husband's annuity, a chaplain who buries people properly, a boy who
+  means to duel the wrong man, a professional second paid by both sides, a priest who refused a suicide her rites
+  eleven years ago and the drowned woman still in the cistern water, a solicitor's clerk with a conveyance, a man
+  in a cellar counting flies, a coachman with no face, a doctor with a transfusion apparatus, a bereaved fiancé,
+  the polite thing in the crypt he was going to marry, a phonograph diarist, a laysister selling whitethorn, an
+  inspector of hedges, a man with a balloon, and a schoolmistress whose plants keep dying.
+- **Two new scenes**: the Gaming Tent pitched at the Crossroads, and the Crypt below the chapel ruin, both with
+  teleports to where they belong.
+- 38 personal items, each on its owner and in the Loot compendium, and a journal, Umberhall 13: Twenty Newcomers.
+
 ## 1.12.0
 - **Every wound table now has ten results**, up from six: 66 tables, 660 wounds. The die reads finely, band by
   band, from 1d6 plus the damage taken past 0 HP, so a scratch and a killing blow land in different places.
@@ -150,6 +163,19 @@
 - **Fixed non-reproducible art.** Texture seeds came from Python's `hash()`, which is salted per process,
   so every build produced different noise and never hit the render cache. Seeds are CRC32 now: the same
   map renders identically every time, and a rebuild takes two minutes instead of twenty.
+
+## 1.13.0
+- **Twenty newcomers**, none of them in the house part of the Undercroft, each with a want, a need, a conflict
+  and a thread to someone already here: a cheating chevalier running faro at the Crossroads, a deserter in a dead
+  officer's coat, a widow trying to end her husband's annuity, a chaplain who buries people properly, a boy who
+  means to duel the wrong man, a professional second paid by both sides, a priest who refused a suicide her rites
+  eleven years ago and the drowned woman still in the cistern water, a solicitor's clerk with a conveyance, a man
+  in a cellar counting flies, a coachman with no face, a doctor with a transfusion apparatus, a bereaved fiancé,
+  the polite thing in the crypt he was going to marry, a phonograph diarist, a laysister selling whitethorn, an
+  inspector of hedges, a man with a balloon, and a schoolmistress whose plants keep dying.
+- **Two new scenes**: the Gaming Tent pitched at the Crossroads, and the Crypt below the chapel ruin, both with
+  teleports to where they belong.
+- 38 personal items, each on its owner and in the Loot compendium, and a journal, Umberhall 13: Twenty Newcomers.
 
 ## 1.12.0
 - **Every wound table now has ten results**, up from six: 66 tables, 660 wounds. The die reads finely, band by

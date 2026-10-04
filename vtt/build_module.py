@@ -6,6 +6,8 @@ import env
 from ids import fid
 import keyparse as K, journals as J, tables as TB, scenes as SC, scenes_layered as SL, links as LK, cast as CAST
 import wounds_build as WB
+import newcomers_build as NCB
+import annex_layouts as AL, annex_decor
 import under_layout, tower_layout, vault_layout, unfinished_layout, oswin_layout, unfinished_filter
 
 MODULE_ID, VERSION = "umberhall", "0.4.0"
@@ -65,16 +67,22 @@ def main():
     tables += WB.roll_tables(w_items, F["RollTable"]["_id"])
     journal.append(tables_journal(F["JournalEntry"]["_id"], {t["name"]: t["_id"] for t in tables}))
     journal.append(WB.journal(F["JournalEntry"]["_id"], {t["name"]: t["_id"] for t in tables}))
+    journal.append(NCB.journal(F["JournalEntry"]["_id"]))
     scenes = SC.build(idx, F["Scene"]["_id"], f"{ASSETS}/scenes")
     SC.render_images(f"{ROOT}/assets/scenes")
     by_key = {"surface": scenes[0], "quiet": scenes[1]}
     frames = {"surface": (SC.PPG, 0), "quiet": (SC.PPG, 0)}; lv_ids = {}
-    for L, post in ((under_layout, None), (tower_layout, None), (vault_layout, None), (unfinished_layout, unfinished_filter.treat), (oswin_layout, None)):
+    annex_decor.install()
+    AL.TENT.ROOMS = [("TENT_MAIN", "tent", 4, 3, 16, 9, "the marquee"), ("TENT_BACK", "tent", 7, 12, 10, 4, "behind")]
+    AL.CRYPT.ROOMS = [("CRYPT_VAULT", "crypt", 3, 11, 14, 8, "the vault"), ("CRYPT_STAIR", "crypt", 8, 3, 4, 8, "the stair")]
+    for L, post in ((under_layout, None), (tower_layout, None), (vault_layout, None),
+                    (unfinished_layout, unfinished_filter.treat), (oswin_layout, None),
+                    (AL.TENT, None), (AL.CRYPT, None)):
         sc, report, ids = SL.build(L, idx, F["Scene"]["_id"], f"{ASSETS}/scenes", f"{ROOT}/assets/scenes", post=post)
         by_key[L.KEY] = sc; frames[L.KEY] = (L.PPG, L.MARGIN); lv_ids[L.KEY] = ids
         print("\n".join(report))
     print("teleport pads:", LK.apply(by_key, frames, lv_ids))
-    scenes = [by_key[k] for k in ("surface", "beneath", "tower", "vault", "unfinished", "oswin", "quiet")]
+    scenes = [by_key[k] for k in ("surface", "beneath", "tower", "vault", "unfinished", "oswin", "tent", "crypt", "quiet")]
     from PIL import Image
     Image.open(env.ROOT / "umberhall_surface_player.png").convert("RGB").save(f"{ROOT}/assets/handouts/camera-obscura.webp", "WEBP", quality=85)
     api = 'game.modules.get("umberhall").api'
@@ -86,7 +94,11 @@ def main():
               macro("Umberhall: Quiet Side Timer", f"{api}.quietTimer();", "icons/svg/eye.svg", 6, F["Macro"]["_id"]),
               macro("Umberhall: File Into Folders", f"{api}.tidyFolders();", "icons/svg/dice-target.svg", 7, F["Macro"]["_id"])]
     actors = CAST.actors(F["Actor"]["_id"])
+    nc_actors, nc_items = NCB.actors(F["Actor"]["_id"])
+    actors += nc_actors
     loot = CAST.items(F["Item"]["_id"])
+    for it in nc_items: it["folder"] = F["Item"]["_id"]
+    loot += nc_items
     for group in (journal, tables, macros, scenes, actors, loot): stamp(group)
     adv_id = fid("adventure", MODULE_ID)
     desc = ("<p>Umberhall: a hedge maze, a burned manor, a vault, cisterns, and the Pale Road. GLOG 2d6, level 2, Voivodja (A Red and Pleasant Land).</p>"

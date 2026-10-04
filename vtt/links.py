@@ -38,6 +38,10 @@ def link_table():
         ("Empty frame: U10 / X1", ("beneath", "undercroft", 36, 3, True), ("unfinished", "unfinished", 5, 5, True), True, False, False, False),
         ("Painted door: P14 / X2", ("beneath", "road", 100, 76, True), ("unfinished", "unfinished", 27, 9, True), True, False, False, False),
         ("South spur: the Crossroads / Oswin's portico", ("beneath", "road", 57, 72, True), ("oswin", "venue", 23, 32, True), True, False, False, False),
+        ("The Gaming Tent: Crossroads / tent flap", ("beneath", "road", 56, 70, True), ("tent", "tent", 12, 17, True),
+         False, False, False, False),
+        ("The Crypt stair: Chapel ruin / crypt", ("surface", None, 39.5, 9.5, False), ("crypt", "crypt", 10, 4, True),
+         False, False, False, False),
         ("Back of the canvas: U14 / X5", ("vault", "vault", 8, 2, True), ("unfinished", "unfinished", 42, 36, True), True, False, False, False),
     ]
 
