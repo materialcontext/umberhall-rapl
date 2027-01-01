@@ -14,7 +14,8 @@ def main():
     print("\nPython packages")
     for mod, why, fix in [("PIL", "image work", "pip install pillow"), ("numpy", "alignment maths", "pip install numpy"),
                           ("scipy", "wall matching for Dungeon Alchemist imports", "pip install scipy"),
-                          ("markdown", "the key -> journal HTML", "pip install markdown")]:
+                          ("markdown", "the key -> journal HTML", "pip install markdown"),
+                          ("shapely", "room geometry: shaped floors, insets, hatching", "pip install shapely")]:
         try: importlib.import_module(mod); line(True, f"{mod} ({why})")
         except ImportError: ok = line(False, f"{mod} ({why})", fix) and ok
 
@@ -24,14 +25,17 @@ def main():
     cli = (env.MODULE_BUILD / "node_modules" / "@foundryvtt" / "foundryvtt-cli").exists()
     ok = line(cli, "@foundryvtt/foundryvtt-cli", f"cd {env.MODULE_BUILD} && npm install") and ok
 
-    print("\nSVG rasteriser (only the surface and Quiet Side maps need it)")
+    print("\nSVG rasteriser (needed for every painted map)")
     rs = env.available_rasterisers()
     cached = sorted(env.CACHE.glob("*.png")) if env.CACHE.exists() else []
-    if rs: line(True, "found: " + ", ".join(rs))
+    if rs:
+        line(True, "found: " + ", ".join(rs))
+        line(env.filters_supported(), "runs texture filters (feTurbulence, lighting, displacement)",
+             "only resvg/rsvg-convert/Inkscape can; CairoSVG falls back to plain drawn patterns. pip install resvg-py")
     elif cached: line(True, f"none installed, but {len(cached)} cached render(s) will be reused")
     else:
         ok = line(False, "none, and nothing cached",
-                  "install resvg (a single .exe: github.com/linebender/resvg/releases) and put it on PATH") and ok
+                  "pip install resvg-py  (or put resvg.exe on PATH)") and ok
 
     print("\nOptional, for deploying to a Foundry server")
     for exe, why in (("ssh", "deploy.py"), ("scp", "deploy.py"), ("rsync", "faster repeat deploys")):

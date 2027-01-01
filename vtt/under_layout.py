@@ -54,6 +54,32 @@ def corridor_levels():
         out.append((pts, style, level, link))
     return out
 
+# Interior partitions: where the painter's rooms share a wall, with the doorways between them.
+# (level, orientation, fixed coordinate, from, to, [(door_from, door_to), ...]) in 5-ft squares.
+PARTITIONS = [
+    ("undercroft", "v", 30, 2, 12, [(4, 6), (10, 12)]),    # Lower Studio | Framing Shop, and | Varnish Room
+    ("undercroft", "h", 10, 30, 40, [(34, 36)]),           # Framing Shop | Varnish Room
+    ("undercroft", "h", 12, 22, 30, [(24, 26)]),           # Lower Studio | Livia's Dressing Room
+    ("undercroft", "v", 30, 12, 18, [(14, 16)]),           # Livia's Dressing Room | Varnish Room
+    ("undercroft", "v", 8, 16, 22, [(18, 20)]),            # Inverted Parlour | Inverted Library
+    ("undercroft", "h", 22, 4, 8, [(5, 7)]),               # Inverted Parlour | Inverted Model Room (through the floor)
+    ("undercroft", "h", 22, 8, 12, [(9, 11)]),             # Inverted Library | Inverted Model Room (through the ceiling)
+]
+
+def partitions(level):
+    """(wall segments, door segments) for the interior walls of `level`. Partitions have floor on both
+    sides, so they sit on the shared line rather than being pushed out."""
+    walls_, doors_ = [], []
+    for lv, o, f, lo, hi, gaps in PARTITIONS:
+        if lv != level: continue
+        pt = (lambda a: (f, a)) if o == "v" else (lambda a: (a, f))
+        cur = lo
+        for (ga, gb) in sorted(gaps) + [(hi, hi)]:
+            if ga > cur: walls_.append((pt(cur), pt(ga)))
+            if gb > ga: doors_.append((pt(ga), pt(gb), 1, 0, "doorway"))
+            cur = max(cur, gb)
+    return walls_, doors_
+
 def _cells_rect(x, y, w, h):
     return {(cx, cy) for cx in range(int(round(2 * x)), int(round(2 * (x + w)))) for cy in range(int(round(2 * y)), int(round(2 * (y + h))))}
 
@@ -79,7 +105,7 @@ def open_cells():
         lv[level] |= _cells_corridor(pts)
     return lv
 
-def walls(cells, outset=OUTSET):
+def boundary_walls(cells, outset=OUTSET):
     """Edges between open and rock cells, pushed `outset` squares into the rock so the painted wall
     stays visible. Map-edge edges of the road stay open (exits to the depthcrawl)."""
     edges = []
@@ -142,10 +168,12 @@ if __name__ == "__main__":
 KEY, NAME, NAV, PPG, DARK = "beneath", "Umberhall: Beneath (Undercroft, Cisterns, Pale Road)", 2, 50, True
 STYLE = {"undercroft": ((42, 38, 36), (196, 186, 168)), "cisterns": ((28, 40, 48), (150, 178, 190)), "road": ((30, 31, 36), (160, 162, 170))}
 SENSES = {}
-_walls_cells = walls
-def walls(level, cells=None):          # noqa: F811  (layout interface: walls(level, cells))
-    if cells is None: return _walls_cells(level)
-    return _walls_cells(cells)
+def walls(level, cells=None):
+    """Layout interface: floor-to-rock boundary walls, plus the interior partitions of this level."""
+    if cells is None: cells, level = level, None
+    w = boundary_walls(cells)
+    if level: w = w + partitions(level)[0]
+    return w
 def rooms():
     out = [(rid, room_level(rid), 2 * x, 2 * y, 2 * w, 2 * h, "rect") for rid, (x, y, w, h) in ROOMS.items()]
     return out + [("T6", "undercroft", 2, 2, 10, 10, "round or octagonal")]
@@ -171,5 +199,5 @@ LIGHTS = [
 
 
 def doors(level, cells):
-    """Doors for a level, moved out to match the walls."""
-    return outset_doors(DOORS.get(level, []), cells)
+    """Doors for a level: exterior doors moved out with their walls, plus interior doorways."""
+    return outset_doors(DOORS.get(level, []), cells) + partitions(level)[1]

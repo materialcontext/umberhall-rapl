@@ -1,13 +1,32 @@
 """Generic v14 scene builder for any canonical layout: one Level per layout level, walls/pins bound to levels,
 change-level regions, and Dungeon Alchemist art/walls swapped in from da_exports/<chunk>/ when present."""
+import zlib
 import os
+import env
 from ids import fid
-import blueprint as BP, ingest_da as ID
+import blueprint as BP, ingest_da as ID, render_levels as RL, texture as FX
 from scenes import note_doc
 
 import env
 DA_DIR = str(env.DA_EXPORTS)
 SENSE = {0: 0, 1: 20, 2: 10}
+
+def doors_for(L, level, cells):
+    return L.doors(level, cells) if hasattr(L, "doors") else L.DOORS.get(level, [])
+
+def level_art(L, level, cells, walls, doors, report):
+    """The painted background for a level: textured SVG where a rasteriser exists, otherwise the
+    plain blueprint render so the build still works on a bare machine."""
+    lights = [l for l in getattr(L, "LIGHTS", []) if l[0] == level]
+    try:
+        svg = RL.render(L, level, cells, walls, doors, lights)
+        im = env.rasterise(svg, 1.0, cache_key=f"art-{L.KEY}-{level}-{L.PPG}")
+        # the grade (grain, damp staining, vignette) is a raster pass: NumPy does in a second what the
+        # renderer would take a minute over
+        return FX.grade(im, seed=(zlib.crc32((L.KEY + level).encode()) % 97) + 1)
+    except env.NoRasteriser:
+        report.append(f"{L.KEY}/{level}: no SVG rasteriser, using the plain render (install resvg for the painted maps)")
+        return BP.render_level(L, level, cells, L.PPG)
 
 _FLOORS = {}
 def _multifloor(L, level, cells, canon, chunk, report):
@@ -30,9 +49,10 @@ def level_assets(L, level, cells, report, post=None):
     chunks = BP.chunks(L, level, cells)
     multi = _multifloor(L, level, cells, canon, chunks[0], report) if len(chunks) == 1 else None
     present = [chunks[0]] if multi else [c for c in chunks if os.path.isdir(os.path.join(DA_DIR, c[0]))]
-    base = BP.render_level(L, level, cells, L.PPG)
+    base = level_art(L, level, cells, canon, doors_for(L, level, cells), report)
     raw_doors = L.doors(level, cells) if hasattr(L, "doors") else L.DOORS.get(level, [])
     doors = [(a, b, d, ds, None) for a, b, d, ds, _ in raw_doors]
+
     if not present:
         report.append(f"{L.KEY}/{level}: placeholder art, canonical walls ({len(canon)}); Dungeon Alchemist maps pending: {', '.join(c[0] for c in chunks)}")
         img = post(level, base, placeholder=True) if post else base

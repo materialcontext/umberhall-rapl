@@ -32,16 +32,16 @@ Sheet: `undercroft_A.png`. Rooms are listed as local x, y (top-left corner), the
 | Area | Name | x, y | w × h | Shape | Look (from the key) |
 |---|---|---|---|---|---|
 | U8 | The Lower Studio | 16, 2 | 14 × 10 | rect | Umber's dark studio, where the full sittings were done: no windows, because many of his sitters couldn't bear one. |
-| U10 | The Framing Shop | 32, 2 | 8 × 6 | rect | Benches, mitre saws, gilt, and pots of gesso gone hard. |
-| U9 | The Varnish Room | 32, 12 | 8 × 8 | rect | Three vats of varnish, two dry and one full. |
+| U10 | The Framing Shop | 30, 2 | 10 × 8 | rect | Benches, mitre saws, gilt, and pots of gesso gone hard. |
+| U9 | The Varnish Room | 30, 10 | 10 × 10 | rect | Three vats of varnish, two dry and one full. |
 | U1 | The Collapsed Stair | 44, 2 | 6 × 6 | rect | The foot of the manor's grand stair, now a rubble slope from the Burned Hall. |
 | U3 | The Servants' Hall | 42, 10 | 12 × 6 | rect | A long table laid for eight: eight chairs, eight plates, eight cups, dust over all. |
 | U2 | The Wine Cellar (partly in the next chunk) | 54, 2 | 2 × 6 | rect | Racks, broken glass, and a wine-dark smell. |
 | U7 | The Guest Descent | 40, 20 | 10 × 6 | rect | A velvet-walled hall, rotting now, where the Pale House's guests arrived by day. |
-| U16 | Livia's Dressing Room | 22, 14 | 8 × 6 | rect | A small, pretty room, untouched by smoke because its door was shut: a dressing table, a wardrobe of dresses, and a tall looking glass. |
+| U16 | Livia's Dressing Room | 22, 12 | 8 × 6 | rect | A small, pretty room, untouched by smoke because its door was shut: a dressing table, a wardrobe of dresses, and a tall looking glass. |
 | U18 | The Inverted Parlour | 2, 16 | 6 × 6 | rect | The Inverted Sitting Rooms (U18 to U20) are where Umber painted sitters who preferred to hang from the ceiling, and he had the rooms built to suit them. |
-| U19 | The Inverted Library | 10, 16 | 6 × 6 | rect | Shelves on every surface, with one-foot paths between them in a grid across floor, walls and ceiling. |
-| U20 | The Inverted Model Room | 4, 24 | 8 × 6 | rect | A table-sized model of Umberhall in pasteboard and gingerbread, maze and manor and tower, perfect, mounted on the ceiling. |
+| U19 | The Inverted Library | 8, 16 | 6 × 6 | rect | Shelves on every surface, with one-foot paths between them in a grid across floor, walls and ceiling. |
+| U20 | The Inverted Model Room | 4, 22 | 8 × 6 | rect | A table-sized model of Umberhall in pasteboard and gingerbread, maze and manor and tower, perfect, mounted on the ceiling. |
 | T6 | The Tower Cellar (Worm) | 2, 2 | 10 × 10 | round or octagonal | Below ground: barrels of lamp oil (three are still good), a coal chute, and an iron door across the head of the spiral, which goes on down behind it, 30 ft more, into the… |
 
 Stairs and shafts here: at 44, 26 (to The Pale Road (Pike)).

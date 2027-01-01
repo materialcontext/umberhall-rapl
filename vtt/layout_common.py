@@ -62,3 +62,18 @@ def minus_segment(walls, a, b):
             if gb < hi: out.append(((gb, p[1]), (hi, p[1])))
         else: out.append((p, q))
     return out
+
+
+def partition_segments(partitions, level):
+    """Interior walls between rooms that share a wall, with their doorways.
+    Entries are (level, 'h'|'v', fixed, from, to, [(door_from, door_to), ...]) in grid squares."""
+    walls_, doors_ = [], []
+    for lv, o, f, lo, hi, gaps in partitions:
+        if lv != level: continue
+        pt = (lambda a: (f, a)) if o == "v" else (lambda a: (a, f))
+        cur = lo
+        for (ga, gb) in sorted(gaps) + [(hi, hi)]:
+            if ga > cur: walls_.append((pt(cur), pt(ga)))
+            if gb > ga: doors_.append((pt(ga), pt(gb), 1, 0, "doorway"))
+            cur = max(cur, gb)
+    return walls_, doors_
