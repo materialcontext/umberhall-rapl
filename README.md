@@ -18,7 +18,7 @@ Ids are derived from names and never change, so re-importing after an update **u
 
 | | |
 |---|---|
-| **Scenes** | The Garden (the hedge maze), Beneath Umberhall (Undercroft, Root Cisterns and Pale Road as three stacked v14 levels), the North-Light Tower (five levels), the Vault, the Unfinished, and the Quiet Side |
+| **Scenes** | The Garden (the hedge maze), Beneath Umberhall (Undercroft, Root Cisterns and Pale Road as three stacked v14 levels), the North-Light Tower (five levels), the Vault, the Unfinished, Oswin's Venue, the Gaming Tent, the Crypt, the Quiet Side, and the Nine Banks (a second maze, dug rather than planted, in the Baron's square) |
 | **Journals** | The full key, one page per area, with every area and section reference as a clickable link. Map pins open the right page |
 | **Roll tables** | The hazard die, five encounter tables, the depthcrawl, rumours and more, all generated from the key |
 | **Macros** | Hazard die, walk the maze, next Road stretch, deeper Unfinished, clocks, Quiet Side timer |

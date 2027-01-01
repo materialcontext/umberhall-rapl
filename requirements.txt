@@ -2,4 +2,8 @@ pillow
 numpy
 scipy
 markdown
+shapely
+# resvg runs the texture filters (feTurbulence, the lighting primitives, feDisplacementMap).
+# CairoSVG implements only feOffset/feBlend/feFlood, so with it the maps fall back to flat patterns.
+resvg-py
 cairosvg

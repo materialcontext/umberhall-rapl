@@ -47,6 +47,17 @@ def font(size):
 class NoRasteriser(RuntimeError):
     pass
 
+def _try_resvg_py(svg: str, scale: float):
+    """resvg via its Python binding. Supports the whole filter set, unlike Cairo."""
+    import resvg_py, re
+    if scale != 1.0:      # resvg-py has no scale argument: scale the root width/height instead
+        def grow(m):
+            return f'{m.group(1)}="{float(m.group(2)) * scale:g}"'
+        head_end = svg.index(">") + 1
+        head = re.sub(r'\b(width|height)="([\d.]+)(?:px)?"', grow, svg[:head_end])
+        svg = head + svg[head_end:]
+    return bytes(resvg_py.svg_to_bytes(svg_string=svg))
+
 def _try_cairosvg(svg: str, scale: float):
     import cairosvg
     return cairosvg.svg2png(bytestring=svg.encode(), scale=scale)
@@ -62,23 +73,38 @@ def _try_exe(exe, args_fn, svg: str, scale: float):
             return None
         return dst.read_bytes()
 
+# Ordered best first. "filters" means the backend implements feTurbulence, the lighting primitives and
+# feDisplacementMap; CairoSVG implements only feOffset, feBlend and feFlood, so texture filters are
+# silently dropped there and we fall back to drawn patterns instead.
 RASTERISERS = [
-    ("cairosvg (Python)", lambda s, k: _try_cairosvg(s, k)),
+    ("resvg (Python)", lambda s, k: _try_resvg_py(s, k)),
     ("resvg", lambda s, k: _try_exe("resvg", lambda i, o, z: [str(i), str(o), "--zoom", str(z)], s, k)),
+    ("cairosvg (Python)", lambda s, k: _try_cairosvg(s, k)),
     ("rsvg-convert", lambda s, k: _try_exe("rsvg-convert", lambda i, o, z: ["-z", str(z), "-o", str(o), str(i)], s, k)),
     ("Inkscape", lambda s, k: _try_exe("inkscape", lambda i, o, z: [str(i), "--export-type=png", f"--export-filename={o}", f"--export-dpi={96 * z:.2f}"], s, k)),
 ]
 
+FILTER_CAPABLE = {"resvg (Python)", "resvg", "rsvg-convert", "Inkscape"}
+
+def _present(name):
+    if name == "resvg (Python)":
+        try:
+            import resvg_py  # noqa: F401
+            return True
+        except Exception: return False
+    if name == "cairosvg (Python)":
+        try:
+            import cairosvg  # noqa: F401
+            return True
+        except Exception: return False
+    return bool(shutil.which("inkscape" if name == "Inkscape" else name))
+
 def available_rasterisers():
-    found = []
-    for name, fn in RASTERISERS:
-        if name.startswith("cairosvg"):
-            try:
-                import cairosvg  # noqa: F401
-                found.append(name)
-            except Exception: pass
-        elif shutil.which(name if name != "Inkscape" else "inkscape"): found.append(name)
-    return found
+    return [name for name, _ in RASTERISERS if _present(name)]
+
+def filters_supported():
+    """True when the best available backend can run feTurbulence and the lighting primitives."""
+    return any(n in FILTER_CAPABLE for n in available_rasterisers())
 
 def rasterise(svg: str, scale: float, cache_key: str | None = None):
     """SVG string -> PIL image. Uses whichever backend exists; caches by content hash so a machine

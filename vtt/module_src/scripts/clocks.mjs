@@ -11,12 +11,52 @@ export const CUTTING = [
   [7, "The Spades are sounding the Undercroft floor for the vault with iron rods."],
   [10, "The Spades find the vault and begin cutting down into U14. Pale and Hearts law are about to collide."],
 ];
+/** Someone who does not belong in the maze is in it every day, on their own business.
+ *  Dealt without repeats until all eight have been used, then reshuffled. */
+export const VISITORS = [
+  ["Vetch's shadow", "Walking the walks alone at a steady pace, with no Vetch attached to it, measuring: pacing out "
+   + "distances, stopping at every court, turning back at the sundial. Follow it for an hour and it walks the seven "
+   + "steps' route in the death order, which it has no business knowing. Vetch is at the Lodge Gate and will not discuss it."],
+  ["Perdita", "In the Long Allée (M3), pacing the straight gravel and choosing her ground, because the challenged "
+   + "party picks the ground and she intends to be challenged. She will demonstrate the seated knife duel twice, "
+   + "patiently, and she is looking for a second."],
+  ["Veridical", "Under her parasol in Livia's Walk (M19), among the roses, standing where the sixth hedge lies. Asked "
+   + "what she is doing she says, honestly, that she is paying her respects, and does not say to whom. She will not go "
+   + "near the sundial, and will not say why."],
+  ["The Bird", "At the forty-seventh hedge (M8), perched on the outstretched hand, refusing a commission out loud to "
+   + "nobody. Three years of refusing Oswin's invitations, and it comes here to do it properly. It will carry a message "
+   + "anywhere it has been, and it leaves a feather."],
+  ["The Collector", "Chalking tallies at the Cat Hedge grate (M5) and the mouth of the rabbit hole (M27), three days "
+   + "behind Mote as always, working out which holes in this garden lead onto the Road. If the party has used either, "
+   + "she knows, and will trade what she knows for what they know."],
+  ["Mote", "In the Ice House (M15) with the door pulled to, out of the Road's sight for a day. Reading Departures on "
+   + "the maze is unbearable here: eleven years of people leaving the same seven places. Will talk if approached alone, "
+   + "and bolt if approached by three."],
+  ["Madder", "At the stray wicket (M21) under a flag of truce, walking the blue lobster, having come up the shaft to "
+   + "look at it herself rather than send a Spade. Not digging today. Trades generously for the wicket, and is genuinely "
+   + "delighted by anyone who will discuss croquet seriously."],
+  ["Lord Oswin", "Anywhere, walking the maze slowly with a measuring eye, because a hedge maze with a burned house in "
+   + "it is a venue and he is eleven years into a casting problem. Charming, accommodating, and he asks each PC what "
+   + "they do. Nobody who knows they are being auditioned is any use to him, which he knows, and which does not stop him."],
+];
+
 export const DEFAULT_STATE = { day: 0, cuttingDelay: 0, glassCovered: false, broodDealt: false, croquetDone: false,
-  siphonUntil: null, lodgerTrigger: null, vaultOpened: false, twinsEaten: 0, hedgesLost: [], cutStage: 0, log: [] };
+  siphonUntil: null, lodgerTrigger: null, vaultOpened: false, twinsEaten: 0, hedgesLost: [], cutStage: 0, visitorDeck: [], visitorToday: null, log: [] };
 
 /** Advance one day. rng() -> [0,1). Returns { state, events } without touching Foundry. */
 export function advance(prev, rng = Math.random) {
   const s = structuredClone(prev); s.day += 1; const d = s.day, ev = [];
+  // deal today's visitor from a shuffled deck, reshuffling once all eight have been used
+  if (!s.visitorDeck?.length) {
+    s.visitorDeck = VISITORS.map((_, i) => i);
+    for (let i = s.visitorDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [s.visitorDeck[i], s.visitorDeck[j]] = [s.visitorDeck[j], s.visitorDeck[i]];
+    }
+  }
+  const vi = s.visitorDeck.shift();
+  s.visitorToday = vi;
+  ev.push(`<b>In the maze today:</b> ${VISITORS[vi][0]}. ${VISITORS[vi][1]}`);
   ev.push("Dawn: the forty-seventh hedge (M8) snaps back into Oswin's shape, with a crackle like batter frying.");
   // milestones only ever move forward: a delay postpones the next one, it never repeats an old one
   while (s.cutStage < CUTTING.length && d - s.cuttingDelay >= CUTTING[s.cutStage][0]) {
@@ -50,6 +90,8 @@ export function status(s) {
   const nextCut = CUTTING[s.cutStage ?? 0];
   const rows = [
     ["Day", `${s.day}`],
+    ["In the maze today", s.visitorToday === null || s.visitorToday === undefined ? "nobody yet: advance a day"
+      : `<b>${VISITORS[s.visitorToday][0]}</b> (${(s.visitorDeck?.length ?? 0)} left before the list reshuffles)`],
     ["Hearts' cutting", nextCut ? `next on day ${nextCut[0] + s.cuttingDelay}: ${nextCut[1].split(".")[0]}` : "through into the vault"],
     ["Croquet party", s.croquetDone ? "resolved" : s.day < 5 ? "arrives on day 5" : "here, hunting the wicket (M21)"],
     ["Red King's hunt", s.glassCovered ? "the glass is covered or smashed: no more twins taken" :

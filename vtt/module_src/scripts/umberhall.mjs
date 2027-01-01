@@ -6,6 +6,7 @@
  */
 import { openClocks } from "./clocks.mjs";
 import { openQuietTimer, quietTick } from "./quiet.mjs";
+import { openGauge, setGauge, sluice, banksWalk, banksHazard } from "./banks.mjs";
 const MODULE = "umberhall";
 const T = name => game.tables.getName(`Umberhall: ${name}`);
 const gm = () => ChatMessage.getWhisperRecipients("GM").map(u => u.id);
@@ -240,6 +241,128 @@ async function buildUnfinishedScene(depth, intr, det) {
   });
 }
 
+/* ---------------- Folders ---------------- */
+/**
+ * Core does not always honour a document's folder when importing an Adventure: the folders appear, the
+ * documents land beside them. Every document this module ships carries a umberhall flag, so after an
+ * import we can put the strays where they belong. Safe to run by hand at any time.
+ */
+const FOLDER_NAME = "Umberhall";
+
+async function tidyFolders({ quiet = false } = {}) {
+  const moved = { Actor: 0, Item: 0, JournalEntry: 0, RollTable: 0, Scene: 0, Macro: 0 };
+  for (const [type, collection] of [["Actor", game.actors], ["Item", game.items], ["JournalEntry", game.journal],
+                                    ["RollTable", game.tables], ["Scene", game.scenes], ["Macro", game.macros]]) {
+    const mine = collection.filter(d => d.flags?.[MODULE] && !d.folder);
+    if (!mine.length) continue;
+    let folder = game.folders.find(f => f.type === type && f.name === FOLDER_NAME)
+      ?? await Folder.create({ name: FOLDER_NAME, type, color: "#3e6a33", sorting: "m" });
+    await collection.documentClass.updateDocuments(mine.map(d => ({ _id: d.id, folder: folder.id })));
+    moved[type] = mine.length;
+  }
+  const total = Object.values(moved).reduce((a, b) => a + b, 0);
+  if (!quiet) {
+    const detail = Object.entries(moved).filter(([, n]) => n).map(([t, n]) => `${n} ${t}`).join(", ");
+    ui.notifications.info(total ? `Umberhall: filed ${detail} into the Umberhall folders.`
+                                : "Umberhall: everything is already in its folder.");
+  }
+  return total;
+}
+
+/**
+ * Clear out stale copies this module shipped earlier.
+ *
+ * Re-importing the adventure leaves the previous copies behind: core creates
+ * new documents rather than matching the ones already there, so a world that
+ * has taken three updates holds three of every actor. Only documents carrying
+ * this module's flag are ever considered -- anything the GM made, or edited
+ * copies they renamed, are not ours to delete.
+ *
+ * The keeper is the copy whose id matches what the module currently ships,
+ * read from our own compendium; where no shipped id is present (an old build,
+ * a renamed pack) the newest copy wins, because that is the one the latest
+ * import made.
+ */
+async function shippedIds(type) {
+  const ids = new Set();
+  for (const pack of game.packs) {
+    if (!pack.collection.startsWith(`${MODULE}.`)) continue;
+    if (pack.documentName === type) {
+      for (const e of await pack.getIndex()) ids.add(e._id);
+    } else if (pack.documentName === "Adventure") {
+      for (const e of await pack.getIndex()) {
+        const adv = await pack.getDocument(e._id);
+        for (const d of adv?.[`${type.toLowerCase()}s`] ?? []) ids.add(d.id ?? d._id);
+      }
+    }
+  }
+  return ids;
+}
+
+const born = d => d._stats?.createdTime ?? 0;
+
+/** The world collection that holds documents of this type. */
+const COLLECTIONS = () => ({ Actor: game.actors, Item: game.items, JournalEntry: game.journal,
+                             RollTable: game.tables, Scene: game.scenes, Macro: game.macros });
+
+async function pruneDuplicates({ quiet = false, dryRun = false } = {}) {
+  const report = [];
+
+  // Folders first: two "Umberhall" folders of one type means half the
+  // documents are filed where nobody looks.
+  const collections = COLLECTIONS();
+  for (const [type, collection] of Object.entries(collections)) {
+    const byName = new Map();
+    for (const f of game.folders.filter(f => f.type === type)) {
+      (byName.get(f.name) ?? byName.set(f.name, []).get(f.name)).push(f);
+    }
+    for (const [name, folders] of byName) {
+      if (folders.length < 2) continue;
+      folders.sort((a, b) => born(a) - born(b));
+      const [keep, ...extra] = folders;
+      report.push(`${extra.length} duplicate ${type} folder "${name}"`);
+      if (dryRun) continue;
+      for (const f of extra) {
+        const contents = collection.filter(d => d.folder?.id === f.id);
+        if (contents.length) {
+          await collection.documentClass.updateDocuments(contents.map(d => ({ _id: d.id, folder: keep.id })));
+        }
+        await f.delete();
+      }
+    }
+  }
+
+  // Then the documents themselves.
+  for (const [type, collection] of Object.entries(collections)) {
+    const ours = collection.filter(d => d.flags?.[MODULE]?.shipped);
+    if (ours.length < 2) continue;
+
+    const shipped = await shippedIds(type);
+    const byName = new Map();
+    for (const d of ours) (byName.get(d.name) ?? byName.set(d.name, []).get(d.name)).push(d);
+
+    const doomed = [];
+    for (const [name, docs] of byName) {
+      if (docs.length < 2) continue;
+      const canonical = docs.find(d => shipped.has(d.id));
+      const keep = canonical ?? docs.slice().sort((a, b) => born(b) - born(a))[0];
+      const extra = docs.filter(d => d.id !== keep.id);
+      report.push(`${extra.length} stale ${type} "${name}"`);
+      doomed.push(...extra.map(d => d.id));
+    }
+    if (doomed.length && !dryRun) await collection.documentClass.deleteDocuments(doomed);
+  }
+
+  if (!quiet) {
+    const what = dryRun ? "would remove" : "removed";
+    ui.notifications.info(report.length
+      ? `Umberhall: ${what} ${report.length} duplicate${report.length === 1 ? "" : "s"}. See the console for the list.`
+      : "Umberhall: no duplicates found.");
+    if (report.length) console.log(`Umberhall | duplicates ${what}:`, report);
+  }
+  return report;
+}
+
 /* ---------------- Registration ---------------- */
 export { FEATURES, LOCATION_FEATURE, rectWalls, DEPTH_NAME };
 Hooks.once("init", () => {
@@ -248,11 +371,24 @@ Hooks.once("init", () => {
   game.settings.register(MODULE, "clockState", { scope: "world", config: false, type: Object, default: {} });
   game.settings.register(MODULE, "quietState", { scope: "world", config: false, type: Object, default: { entries: [] } });
   game.settings.register(MODULE, "quietAutoTick", { scope: "world", config: false, type: Boolean, default: false });
+  game.settings.register(MODULE, "banksGauge", { scope: "world", config: false, type: String, default: "mean" });
+  game.settings.register(MODULE, "banksSluice", { scope: "world", config: false, type: Boolean, default: false });
+  Hooks.on("importAdventure", async (adventure) => {
+    if (!game.user.isActiveGM) return;
+    if (adventure?.pack?.startsWith(`${MODULE}.`) || adventure?.name === "Umberhall") {
+      await new Promise(r => setTimeout(r, 250));   // let core finish its own creates
+      // Clear the copies the previous import left behind before filing this
+      // one, or the folders fill up with three of everything.
+      await pruneDuplicates({ quiet: true });
+      await tidyFolders({ quiet: true });
+    }
+  });
   Hooks.on("updateCombat", (combat, changed) => {
     if (game.user.isActiveGM && ("round" in changed) && game.settings.get(MODULE, "quietAutoTick")) quietTick(1);
   });
 });
 Hooks.once("ready", () => {
   game.modules.get(MODULE).api = { hazardDie, mazeWalk, roadStretch, unfinished: () => roadStretch({ mode: "unfinished" }),
-    clocks: openClocks, quietTimer: openQuietTimer, quietTick };
+    clocks: openClocks, quietTimer: openQuietTimer, quietTick, tidyFolders, pruneDuplicates,
+    gauge: openGauge, setGauge, sluice, banksWalk, banksHazard };
 });
