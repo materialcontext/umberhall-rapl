@@ -8,7 +8,11 @@ from ids import fid
 from quests_data import QUESTS
 
 SCOPE = "glog2d6"
-OBJECTIVE = "glog2d6.objective"
+# Bare, not "glog2d6.objective". Foundry prefixes a subtype with its package
+# id only for MODULES; glog2d6 is a system, so its subtype keeps the name the
+# manifest declares. Prefixed, every page is refused on import with
+# "is not a valid type ... [No packages detected]".
+OBJECTIVE = "objective"
 NONE, INHERIT, OBSERVER = 0, -1, 2
 
 def _brief(q):

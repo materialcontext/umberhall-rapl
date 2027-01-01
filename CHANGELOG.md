@@ -7,6 +7,12 @@
   derived their combat numbers the way a player character does — attack from a class level, defence from
   the armour in a bag. A creature has neither. They print both into `system.opposition` instead, which is
   what the contest reads first.
+- **Quest objectives import again.** Every objective page was typed `glog2d6.objective`, and Foundry read
+  that prefix the way it is meant to be read — as a module's namespace — went looking for a module called
+  glog2d6, found a system instead, and refused the page: *"is not a valid type for the JournalEntryPage
+  Document class \[No packages detected]"*, once per page, on every import. A system's own subtypes keep
+  the bare name the manifest declares. All 206 objective pages now carry `objective`, and the fix needs the
+  matching glog2d6 system, which names the type the same way.
 - **A world that already holds the old copies will hold both.** Re-importing never replaced anything; it
   added. Run **Umberhall: List Duplicates** to see what is doubled and **Umberhall: Remove Duplicates** to
   clear it, or let an import do it — the prune runs automatically before the folders are tidied. It only
