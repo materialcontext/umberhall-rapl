@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.0.0
+- **Every creature is an `npc` now, and that is the breaking part.** The seventy-two actors this module
+  ships were `character`s, because when they were written the system had no other kind. They carried an
+  inventory, a skills block, a torch and a wound tracker that none of them would ever use, and they
+  derived their combat numbers the way a player character does — attack from a class level, defence from
+  the armour in a bag. A creature has neither. They print both into `system.opposition` instead, which is
+  what the contest reads first.
+- **A world that already holds the old copies will hold both.** Re-importing never replaced anything; it
+  added. Run **Umberhall: List Duplicates** to see what is doubled and **Umberhall: Remove Duplicates** to
+  clear it, or let an import do it — the prune runs automatically before the folders are tidied. It only
+  touches documents this module shipped; anything you made or renamed is left alone.
+- **Morale and defence exist at last.** Both were authored for every creature in the key and neither
+  reached the sheet: one generator kept them in a flag and a line of description text, the other kept
+  neither, so twenty-one creatures had no nerve recorded anywhere a rule could find it. All seventy-two
+  now carry a morale score the GM can roll against and a defence the contest can use.
+- **Eleven who were never in the module at all.** The Baron, The Collector, Lady Veridical, The Siren,
+  Vermeil, B. L. Mote, Emilia S. Crowe, The Baliff, The Lodger, The Perfectly Ordinary Bird and The
+  Physician existed only as actors in one world. They are generated now, with their descriptions and
+  features intact, their attack and defence worked out from level, Dex and features, and protection
+  written for each — a castellan in red-edged livery should not be defending at nothing.
+- **Fifty-one of them declare what kind of audience they are**, which is what a reaction roll matches on.
+  Without it a soldier's hard-won standing with enlisted men and commoners counts for nothing against
+  anybody here. The twenty-one left blank are monsters: a Mome Rath has no standing to appeal to.
+- Pawns and Spades defend at 2 rather than 1, Postmaster Wick at 2 rather than nothing, and The Varnish
+  at 1, because it moves.
+- `module_build/inspect-pack.mjs` reads a compiled pack without writing to it. The obvious way truncates
+  the pack, which is how one was lost while this release was being put together.
+
 ## 1.16.0
 - **A second hedge maze, and nothing like the first one: the Nine Banks**, in the Baron's square, high on the
   Heart Queen's own mountain. Nineteen keyed banks, a new scene, and a maze that is dug rather than planted:
